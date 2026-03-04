@@ -1,0 +1,19 @@
+{
+  "name": "3248 Urdu Sentence Transformation",
+  "short_name": "Urdu 3248",
+  "description": "Cambridge O Level Urdu (3248) Sentence Transformation practice app",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f0fdfa",
+  "theme_color": "#0d9488",
+  "orientation": "portrait-primary",
+  "scope": "./",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

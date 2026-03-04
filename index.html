@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0d9488">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Urdu 3248">
+<title>Cambridge O Level Urdu – Sentence Transformation</title>
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@600;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --primary: #0d9488;
+    --primary-dark: #0f766e;
+    --accent: #14b8a6;
+    --bg: #f0fdfa;
+    --card: #ffffff;
+    --text-main: #134e4a;
+    --muted: #64748b;
+    --border: #ccfbf1;
+    --success: #22c55e;
+}
+
+body { font-family: 'Source Serif 4', Georgia, serif; background: var(--bg); display: flex; flex-direction: column; align-items: center; padding: 20px; color: var(--text-main); }
+header { position: absolute; top: 20px; right: 20px; z-index: 10; }
+.brand-box { text-align: right; border-right: 6px solid var(--primary); padding-right: 15px; }
+.brand-box h1 { margin: 0; color: var(--primary); font-family: 'Plus Jakarta Sans', sans-serif; font-size: 2rem; font-weight: 800; line-height: 0.8; text-transform: uppercase; letter-spacing: -1px; }
+.brand-box p { margin: 5px 0 0; color: #64748b; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1rem; font-style: italic; }
+
+.card { max-width: 620px; width: 100%; background: var(--card); padding: 20px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.06); border: 1px solid var(--border); }
+
+.stats-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 25px; }
+@media (max-width:520px) { .stats-bar { grid-template-columns: 1fr 1fr; } }
+.stat-item { background: white; font-size: 0.95rem; font-weight: 600; padding: 12px; border-radius: 14px; text-align: center; color: var(--primary-dark); box-shadow: 0 4px 10px rgba(13, 148, 136, 0.12); border: 1px solid #f0fdfa; }
+.stat-item b { font-size: 1.2rem; color: var(--accent); }
+
+.instruction { font-size: 0.9rem; color: var(--muted); margin-bottom: 8px; }
+.active-sentence {
+    background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
+    border-radius: 16px; padding: 16px 20px; margin: 12px 0;
+    box-shadow: 0 12px 28px rgba(15, 118, 110, 0.2);
+    color: #fff; font-size: 1.15rem; line-height: 1.5;
+    direction: rtl; font-family: 'Noto Nastaliq Urdu', serif; text-align: right;
+}
+.prompt-box { background: #f8fafc; border: 1px dashed var(--muted); border-radius: 12px; padding: 10px 14px; margin: 10px 0; font-size: 0.95rem; color: var(--text-main); }
+.prompt-box strong { color: var(--primary-dark); }
+
+.answer-panel { margin-top: 16px; }
+.answer-panel textarea {
+    width: 100%; box-sizing: border-box; min-height: 80px; padding: 12px 15px;
+    border-radius: 12px; border: 2px solid var(--border); font-size: 1.1rem;
+    font-family: 'Noto Nastaliq Urdu', serif; direction: rtl;
+}
+.answer-panel textarea:focus { outline: none; border-color: var(--primary); }
+.answer-panel textarea.wrong { border-color: #ef4444; }
+
+.btn-check { background: var(--primary-dark); color: white; }
+.btn-next { background: var(--accent); color: white; }
+#overrideBtn { background: var(--primary-dark); color: #fff; border: 2px solid var(--primary); }
+#overrideBtn:hover { background: var(--primary); color: #fff; }
+button { padding: 12px 20px; border-radius: 10px; font-weight: 800; cursor: pointer; border: none; transition: 0.2s; margin-top: 10px; margin-right: 8px; }
+button:active { transform: scale(0.96); }
+button:disabled { opacity: 0.7; cursor: not-allowed; }
+.answer-panel textarea:disabled { background: #f1f5f9; cursor: not-allowed; }
+
+.reference-box { display: none; margin-top: 12px; padding: 12px 14px; background: #dcfce7; border: 1px solid #86efac; border-radius: 12px; }
+.reference-box.show { display: block; }
+.reference-box .label { font-size: 0.7rem; font-weight: 800; color: #166534; text-transform: uppercase; margin-bottom: 4px; }
+.reference-box .ref-text { direction: rtl; font-family: 'Noto Nastaliq Urdu', serif; font-size: 1.05rem; color: #166534; }
+
+.feedback { margin-top: 15px; padding: 15px; border-radius: 12px; display: none; font-weight: 600; }
+
+.teacher-panel-wrap { max-width: 620px; width: 100%; margin-top: 24px; border: 1px solid var(--border); border-radius: 12px; background: #fff; overflow: hidden; }
+.teacher-panel-header { padding: 12px 16px; background: #f0fdfa; cursor: pointer; font-weight: 700; color: var(--primary-dark); user-select: none; display: flex; justify-content: space-between; align-items: center; }
+.teacher-panel-header:hover { background: #ccfbf1; }
+.teacher-panel-body { display: none; padding: 16px; font-size: 0.9rem; border-top: 1px solid var(--border); }
+.teacher-panel-body.open { display: block; }
+.teacher-table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 0.85rem; }
+.teacher-table th, .teacher-table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e2e8f0; }
+.teacher-table th { background: #f1f5f9; color: var(--primary-dark); }
+.teacher-table td.urdu-cell { direction: rtl; font-family: 'Noto Nastaliq Urdu', serif; text-align: right; }
+.teacher-details { margin: 12px 0; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+.teacher-details summary { padding: 10px 14px; background: #f0fdfa; cursor: pointer; font-weight: 700; color: var(--primary-dark); user-select: none; }
+.teacher-details summary:hover { background: #ccfbf1; }
+.teacher-details[open] summary { border-bottom: 1px solid var(--border); }
+.teacher-details > *:not(summary) { padding: 12px 14px; }
+.teacher-clear { margin-top: 12px; padding: 8px 14px; background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; border-radius: 8px; cursor: pointer; font-weight: 600; }
+.teacher-clear:hover { background: #fee2e2; }
+.reset-link { margin-top: 20px; color: #b91c1c; cursor: pointer; font-size: 0.7rem; }
+
+#chooseMode { max-width: 620px; width: 100%; margin-bottom: 20px; }
+#chooseMode h2 { font-family: 'Plus Jakarta Sans', sans-serif; color: var(--primary-dark); margin-bottom: 20px; text-align: center; font-size: 1.25rem; }
+.mode-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.mode-btn { background: var(--card); border: 2px solid var(--border); border-radius: 16px; padding: 24px 20px; cursor: pointer; transition: 0.2s; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.06); }
+.mode-btn:hover { border-color: var(--primary); background: #f0fdfa; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(13, 148, 136, 0.15); }
+.mode-btn strong { display: block; font-family: 'Plus Jakarta Sans', sans-serif; color: var(--primary-dark); font-size: 1.1rem; margin-bottom: 6px; }
+.mode-btn span { font-size: 0.9rem; color: var(--muted); }
+
+@media (max-width: 768px) {
+  body { padding: 12px 10px; padding-bottom: max(20px, env(safe-area-inset-bottom)); }
+  header { top: 12px; right: 12px; }
+  .brand-box h1 { font-size: 1.5rem; }
+  .card { padding: 14px 12px; }
+  .stats-bar { gap: 8px; margin-bottom: 18px; }
+  .active-sentence { padding: 12px 14px; font-size: 1.05rem; }
+  .answer-panel textarea { min-height: 80px; font-size: 1rem; }
+  button { padding: 12px 16px; min-height: 44px; font-size: 0.9rem; }
+  footer { padding: 24px 16px !important; margin-top: 30px !important; }
+  footer div[style*="gap: 50px"] { gap: 24px !important; }
+  footer div[style*="gap: 60px"] { gap: 28px !important; }
+}
+@media (max-width: 480px) {
+  .brand-box h1 { font-size: 1.25rem; }
+  .stats-bar { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <div class="brand-box">
+        <h1>Excellence</h1>
+        <p>By Adeel Kapasi</p>
+    </div>
+</header>
+
+<div id="chooseMode" class="card">
+    <h2>3248 Urdu Sentence Transformation</h2>
+    <div class="mode-btns">
+        <button type="button" class="mode-btn" onclick="startMode('activepassive')">
+            <strong>Active to Passive</strong>
+            <span>Transform sentences into passive voice</span>
+        </button>
+        <button type="button" class="mode-btn" onclick="startMode('directindirect')">
+            <strong>Direct to Indirect</strong>
+            <span>Transform direct speech into indirect speech</span>
+        </button>
+        <button type="button" class="mode-btn" onclick="startMode('antonyms')">
+            <strong>Antonyms</strong>
+            <span>Rewrite using the antonym while keeping the same meaning</span>
+        </button>
+        <button type="button" class="mode-btn" onclick="startMode('synonyms')">
+            <strong>Synonyms</strong>
+            <span>Replace the common word with the formal synonym</span>
+        </button>
+        <button type="button" class="mode-btn" onclick="startMode('nountoadjective')">
+            <strong>Noun to Adjective</strong>
+            <span>Transform by changing the form of the key word</span>
+        </button>
+        <button type="button" class="mode-btn" onclick="startMode('singularplural')">
+            <strong>Singular to Plural</strong>
+            <span>Transform between singular and plural</span>
+        </button>
+        <button type="button" class="mode-btn" onclick="startMode('masculinefeminine')">
+            <strong>Masculine to Feminine</strong>
+            <span>Transform by changing gender of the subject</span>
+        </button>
+    </div>
+</div>
+
+<div id="mainWrap" style="display: none;">
+<div id="mainCard" class="card">
+    <div class="stats-bar">
+        <div class="stat-item">Done<br><b id="statDone">0/0</b></div>
+        <div class="stat-item">Weak<br><b id="statWeak">0</b></div>
+        <div class="stat-item">Progress<br><b id="statProg">0/0</b></div>
+    </div>
+
+    <p class="instruction" id="instruction">Transform the sentence into Passive Voice.</p>
+    <div class="active-sentence" id="activeSentence">...</div>
+    <div class="prompt-box" id="promptBox">End the sentence with: '...'</div>
+
+    <div class="answer-panel">
+        <label id="answerLabel" style="font-size: 0.8rem; color: var(--muted);">Your answer</label>
+        <textarea id="answerInput" placeholder="اردو میں جملہ لکھیں..." style="margin-top: 6px;"></textarea>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px;">
+            <button id="checkBtn" class="btn-check">Check</button>
+            <button id="nextBtn" class="btn-next" style="display: none;">Next</button>
+            <button id="overrideBtn" style="display: none;">I was right</button>
+            <span onclick="goToChooseExercise()" style="cursor: pointer; font-size: 1.05rem; font-weight: 800; color: var(--primary);">← Choose exercise</span>
+        </div>
+    </div>
+
+    <div id="referenceBox" class="reference-box">
+        <div class="label">Model answer</div>
+        <div class="ref-text" id="referenceText"></div>
+    </div>
+    <div id="feedback" class="feedback"></div>
+</div>
+
+<div id="teacherPanelWrap" class="teacher-panel-wrap">
+    <div id="teacherHeader" class="teacher-panel-header"><span>Teacher panel</span><span id="teacherChevron">▼</span></div>
+    <div id="teacherBody" class="teacher-panel-body">
+        <div id="teacherContent"></div>
+        <button id="teacherClearBtn" class="teacher-clear">Clear teacher data</button>
+        <button id="teacherResetWeakBtn" class="teacher-clear" style="margin-left: 8px;">Reset weak &amp; mastered</button>
+    </div>
+</div>
+<div style="display: flex; gap: 20px; flex-wrap: wrap; margin-top: 20px;">
+    <span class="reset-link" onclick="resetAll()">Reset All Progress</span>
+</div>
+</div>
+
+<script>
+// Active–Passive set (from ActivePassive.json)
+var activePassiveSet = [
+  {"id":1,"instruction":"Transform the sentence into Passive Voice.","urdu_sentence":"حکومت نے سیلاب زدگان کے لیے نئے مکانات تعمیر کیے۔","prompt":"End the sentence with: 'تعمیر کیے گئے۔'","answer":"حکومت کی جانب سے سیلاب زدگان کے لیے نئے مکانات تعمیر کیے گئے۔","possible_variations":["سیلاب زدگان کے لیے نئے مکانات حکومت کے ذریعے تعمیر کیے گئے۔","سیلاب زدگان کے لیے نئے مکانات حکومت کی طرف سے تعمیر کیے گئے۔"]},
+  {"id":2,"instruction":"Transform the sentence into Passive Voice.","urdu_sentence":"انتظامیہ نے ہڑتالی ملازمین کے مطالبات تسلیم کر لیے ہیں۔","prompt":"End the sentence with: 'تسلیم کر لیے گئے ہیں۔'","answer":"انتظامیہ کی طرف سے ہڑتالی ملازمین کے مطالبات تسلیم کر لیے گئے ہیں۔","possible_variations":["ہڑتالی ملازمین کے مطالبات انتظامیہ کی جانب سے تسلیم کر لیے گئے ہیں۔","ہڑتالی ملازمین کے مطالبات انتظامیہ کے ذریعے تسلیم کر لیے گئے ہیں۔"]},
+  {"id":3,"instruction":"Transform the sentence into Passive Voice.","urdu_sentence":"سائنسدانوں نے مصنوعی ذہانت کے شعبے میں بڑی ترقی کی ہے۔","prompt":"End the sentence with: 'ترقی کی گئی ہے۔'","answer":"سائنسدانوں کے ذریعے مصنوعی ذہانت کے شعبے میں بڑی ترقی کی گئی ہے۔","possible_variations":["مصنوعی ذہانت کے شعبے میں سائنسدانوں کی جانب سے بڑی ترقی کی گئی ہے۔","مصنوعی ذہانت کے شعبے میں سائنسدانوں کی طرف سے بڑی ترقی کی گئی ہے۔"]},
+  {"id":4,"instruction":"Transform the sentence into Passive Voice.","urdu_sentence":"پولیس نے چوری شدہ مال برآمد کر لیا ہے۔","prompt":"End the sentence with: 'برآمد کر لیا گیا ہے۔'","answer":"پولیس کی جانب سے چوری شدہ مال برآمد کر لیا گیا ہے۔","possible_variations":["چوری شدہ مال پولیس کے ذریعے برآمد کر لیا گیا ہے۔","چوری شدہ مال پولیس کی طرف سے برآمد کر لیا گیا ہے۔"]},
+  {"id":5,"instruction":"Transform the sentence into Passive Voice.","urdu_sentence":"استاد نے تمام طلبہ کو امتحانی قواعد سے آگاہ کیا۔","prompt":"End the sentence with: 'آگاہ کیا گیا۔'","answer":"تمام طلبہ کو استاد کی طرف سے امتحانی قواعد سے آگاہ کیا گیا۔","possible_variations":["تمام طلبہ کو استاد کی جانب سے امتحانی قواعد سے آگاہ کیا گیا۔","امتحانی قواعد سے تمام طلبہ کو استاد کے ذریعے آگاہ کیا گیا۔"]},
+  {"id":6,"instruction":"Transform the sentence into Passive Voice.","urdu_sentence":"بلدیہ نے شہر کے تمام پارکس کی تزئین و آرائش مکمل کر لی۔","prompt":"End the sentence with: 'مکمل کر لی گئی۔'","answer":"بلدیہ کی جانب سے شہر کے تمام پارکس کی تزئین و آرائش مکمل کر لی گئی۔","possible_variations":["شہر کے تمام پارکس کی تزئین و آرائش بلدیہ کے ذریعے مکمل کر لی گئی۔","شہر کے تمام پارکس کی تزئین و آرائش بلدیہ کی طرف سے مکمل کر لی گئی۔"]},
+  {"id":7,"instruction":"Transform the sentence into Passive Voice.","urdu_sentence":"کمپنی نے صارفین کی شکایات پر فوری کارروائی کی۔","prompt":"End the sentence with: 'کارروائی کی گئی۔'","answer":"صارفین کی شکایات پر کمپنی کی طرف سے فوری کارروائی کی گئی۔","possible_variations":["صارفین کی شکایات پر کمپنی کی جانب سے فوری کارروائی کی گئی۔","صارفین کی شکایات پر کمپنی کے ذریعے فوری کارروائی کی گئی۔"]},
+  {"id":8,"instruction":"Transform the sentence into Passive Voice.","urdu_sentence":"نوجوانوں نے منشیات کے خلاف ایک مؤثر مہم شروع کی ہے۔","prompt":"End the sentence with: 'شروع کی گئی ہے۔'","answer":"نوجوانوں کی جانب سے منشیات کے خلاف ایک مؤثر مہم شروع کی گئی ہے۔","possible_variations":["منشیات کے خلاف ایک مؤثر مہم نوجوانوں کے ذریعے شروع کی گئی ہے۔","منشیات کے خلاف ایک مؤثر مہم نوجوانوں کی طرف سے شروع کی گئی ہے۔"]},
+  {"id":9,"instruction":"Transform the sentence into Passive Voice.","urdu_sentence":"محکمہ صحت نے بچوں کے لیے مفت طبی کیمپ لگائے۔","prompt":"End the sentence with: 'لگائے گئے۔'","answer":"محکمہ صحت کے ذریعے بچوں کے لیے مفت طبی کیمپ لگائے گئے۔","possible_variations":["بچوں کے لیے مفت طبی کیمپ محکمہ صحت کی جانب سے لگائے گئے۔","بچوں کے لیے مفت طبی کیمپ محکمہ صحت کی طرف سے لگائے گئے۔"]},
+  {"id":10,"instruction":"Transform the sentence into Passive Voice.","urdu_sentence":"مصنف نے اپنے نئے ناول میں دیہی زندگی کی عکاسی کی ہے۔","prompt":"End the sentence with: 'عکاسی کی گئی ہے۔'","answer":"مصنف کی طرف سے اپنے نئے ناول میں دیہی زندگی کی عکاسی کی گئی ہے۔","possible_variations":["مصنف کے نئے ناول میں دیہی زندگی کی عکاسی کی گئی ہے۔","مصنف کی جانب سے اپنے نئے ناول میں دیہی زندگی کی عکاسی کی گئی ہے۔"]},
+  {"id":11,"instruction":"Transform the sentence into Passive Voice.","urdu_sentence":"فوج نے زلزلہ زدہ علاقوں میں امدادی سامان پہنچایا۔","prompt":"End the sentence with: 'پہنچایا گیا۔'","answer":"زلزلہ زدہ علاقوں میں فوج کی جانب سے امدادی سامان پہنچایا گیا۔","possible_variations":["زلزلہ زدہ علاقوں میں فوج کے ذریعے امدادی سامان پہنچایا گیا۔","زلزلہ زدہ علاقوں میں امدادی سامان فوج کی طرف سے پہنچایا گیا۔"]},
+  {"id":12,"instruction":"Transform the sentence into Passive Voice.","urdu_sentence":"عدالت نے فریقین کے بیانات قلمبند کر لیے ہیں۔","prompt":"End the sentence with: 'قلمبند کر لیے گئے ہیں۔'","answer":"عدالت کے ذریعے فریقین کے بیانات قلمبند کر لیے گئے ہیں۔","possible_variations":["فریقین کے بیانات عدالت کی جانب سے قلمبند کر لیے گئے ہیں۔","فریقین کے بیانات عدالت کی طرف سے قلمبند کر لیے گئے ہیں۔"]},
+  {"id":13,"instruction":"Transform the sentence into Passive Voice.","urdu_sentence":"شہریوں نے ٹریفک قوانین کی خلاف ورزی کرنے والوں کو روکا۔","prompt":"End the sentence with: 'روکا گیا۔'","answer":"ٹریفک قوانین کی خلاف ورزی کرنے والوں کو شہریوں کی جانب سے روکا گیا۔","possible_variations":["ٹریفک قوانین کی خلاف ورزی کرنے والوں کو شہریوں کے ذریعے روکا گیا۔","ٹریفک قوانین کی خلاف ورزی کرنے والوں کو شہریوں کی طرف سے روکا گیا۔"]},
+  {"id":14,"instruction":"Transform the sentence into Passive Voice.","urdu_sentence":"مالی نے باغ کے خشک درختوں کو کاٹ دیا۔","prompt":"End the sentence with: 'کاٹ دیا گیا۔'","answer":"باغ کے خشک درختوں کو مالی کے ذریعے کاٹ دیا گیا۔","possible_variations":["باغ کے خشک درختوں کو مالی کی جانب سے کاٹ دیا گیا۔","باغ کے خشک درختوں کو مالی کی طرف سے کاٹ دیا گیا۔"]},
+  {"id":15,"instruction":"Transform the sentence into Passive Voice.","urdu_sentence":"ڈاکٹروں نے مریض کے گردے کا کامیاب ٹرانسپلانٹ کیا۔","prompt":"End the sentence with: 'ٹرانسپلانٹ کیا گیا۔'","answer":"مریض کے گردے کا کامیاب ٹرانسپلانٹ ڈاکٹروں کی جانب سے کیا گیا۔","possible_variations":["مریض کے گردے کا کامیاب ٹرانسپلانٹ ڈاکٹروں کے ذریعے کیا گیا۔","مریض کے گردے کا کامیاب ٹرانسپلانٹ ڈاکٹروں کی طرف سے کیا گیا۔"]},
+  {"id":16,"instruction":"Transform the sentence into Passive Voice.","urdu_sentence":"کمپنی نے پچھلے ماہ کئی نئے ملازمین کو ملازمت دی۔","prompt":"End the sentence with: 'ملازمت دی گئی۔'","answer":"پچھلے ماہ کئی نئے ملازمین کو کمپنی کی طرف سے ملازمت دی گئی۔","possible_variations":["پچھلے ماہ کئی نئے ملازمین کو کمپنی کی جانب سے ملازمت دی گئی۔","پچھلے ماہ کئی نئے ملازمین کو کمپنی کے ذریعے ملازمت دی گئی۔"]},
+  {"id":17,"instruction":"Transform the sentence into Passive Voice.","urdu_sentence":"بچوں نے ساحل پر ریت کے گھروندے بنائے۔","prompt":"End the sentence with: 'بنائے گئے۔'","answer":"ساحل پر بچوں کے ذریعے ریت کے گھروندے بنائے گئے۔","possible_variations":["ساحل پر بچوں کی جانب سے ریت کے گھروندے بنائے گئے۔","ساحل پر بچوں کی طرف سے ریت کے گھروندے بنائے گئے۔"]},
+  {"id":18,"instruction":"Transform the sentence into Passive Voice.","urdu_sentence":"ایئرپورٹ سیکیورٹی نے ایک مشکوک مسافر کو حراست میں لیا۔","prompt":"End the sentence with: 'حراست میں لیا گیا۔'","answer":"ایئرپورٹ سیکیورٹی کی جانب سے ایک مشکوک مسافر کو حراست میں لیا گیا۔","possible_variations":["ایک مشکوک مسافر کو ایئرپورٹ سیکیورٹی کے ذریعے حراست میں لیا گیا۔","ایک مشکوک مسافر کو ایئرپورٹ سیکیورٹی کی طرف سے حراست میں لیا گیا۔"]},
+  {"id":19,"instruction":"Transform the sentence into Passive Voice.","urdu_sentence":"وزیر اعظم نے نئے ڈیم کی تعمیر کا افتتاح کر دیا ہے۔","prompt":"End the sentence with: 'افتتاح کر دیا گیا ہے۔'","answer":"وزیر اعظم کی طرف سے نئے ڈیم کی تعمیر کا افتتاح کر دیا گیا ہے۔","possible_variations":["نئے ڈیم کی تعمیر کا افتتاح وزیر اعظم کی جانب سے کر دیا گیا ہے۔","نئے ڈیم کی تعمیر کا افتتاح وزیر اعظم کے ذریعے کر دیا گیا ہے۔"]},
+  {"id":20,"instruction":"Transform the sentence into Passive Voice.","urdu_sentence":"ماہرینِ آثارِ قدیمہ نے ہڑپہ سے قدیم سکے دریافت کیے۔","prompt":"End the sentence with: 'دریافت کیے گئے۔'","answer":"ہڑپہ سے قدیم سکے ماہرینِ آثارِ قدیمہ کے ذریعے دریافت کیے گئے۔","possible_variations":["ہڑپہ سے قدیم سکے ماہرینِ آثارِ قدیمہ کی جانب سے دریافت کیے گئے۔","ہڑپہ سے قدیم سکے ماہرینِ آثارِ قدیمہ کی طرف سے دریافت کیے گئے۔"]},
+  {"id":21,"instruction":"Transform the sentence into Passive Voice.","urdu_sentence":"سیاحوں نے وادی نیلم کی خوبصورتی کو بہت سراہا۔","prompt":"End the sentence with: 'سراہا گیا۔'","answer":"وادی نیلم کی خوبصورتی کو سیاحوں کی جانب سے بہت سراہا گیا۔","possible_variations":["وادی نیلم کی خوبصورتی کو سیاحوں کے ذریعے بہت سراہا گیا۔","وادی نیلم کی خوبصورتی کو سیاحوں کی طرف سے بہت سراہا گیا۔"]},
+  {"id":22,"instruction":"Transform the sentence into Passive Voice.","urdu_sentence":"محکمہ زراعت نے کاشتکاروں کو جدید بیج فراہم کیے ہیں۔","prompt":"End the sentence with: 'فراہم کیے گئے ہیں۔'","answer":"محکمہ زراعت کی طرف سے کاشتکاروں کو جدید بیج فراہم کیے گئے ہیں۔","possible_variations":["کاشتکاروں کو محکمہ زراعت کی جانب سے جدید بیج فراہم کیے گئے ہیں۔","کاشتکاروں کو محکمہ زراعت کے ذریعے جدید بیج فراہم کیے گئے ہیں۔"]},
+  {"id":23,"instruction":"Transform the sentence into Passive Voice.","urdu_sentence":"بچوں نے اسکول کے ہال میں شاندار فن پاروں کی نمائش کی۔","prompt":"End the sentence with: 'نمائش کی گئی۔'","answer":"اسکول کے ہال میں بچوں کے ذریعے شاندار فن پاروں کی نمائش کی گئی۔","possible_variations":["اسکول کے ہال میں بچوں کی جانب سے شاندار فن پاروں کی نمائش کی گئی۔","اسکول کے ہال میں بچوں کی طرف سے شاندار فن پاروں کی نمائش کی گئی۔"]},
+  {"id":24,"instruction":"Transform the sentence into Passive Voice.","urdu_sentence":"امتحانی بورڈ نے نتائج کا اعلان وقت سے پہلے کر دیا۔","prompt":"End the sentence with: 'اعلان کر دیا گیا۔'","answer":"امتحانی بورڈ کی جانب سے نتائج کا اعلان وقت سے پہلے کر دیا گیا۔","possible_variations":["نتائج کا اعلان امتحانی بورڈ کے ذریعے وقت سے پہلے کر دیا گیا۔","نتائج کا اعلان امتحانی بورڈ کی طرف سے وقت سے پہلے کر دیا گیا۔"]},
+  {"id":25,"instruction":"Transform the sentence into Passive Voice.","urdu_sentence":"شکاری نے پرندوں کو پکڑنے کے لیے جال بچھایا۔","prompt":"End the sentence with: 'جال بچھایا گیا۔'","answer":"پرندوں کو پکڑنے کے لیے شکاری کے ذریعے جال بچھایا گیا۔","possible_variations":["پرندوں کو پکڑنے کے لیے شکاری کی جانب سے جال بچھایا گیا۔","پرندوں کو پکڑنے کے لیے شکاری کی طرف سے جال بچھایا گیا۔"]},
+  {"id":26,"instruction":"Transform the sentence into Passive Voice.","urdu_sentence":"امی نے عید کے لیے لذیذ پکوان تیار کیے ہیں۔","prompt":"End the sentence with: 'تیار کیے گئے ہیں۔'","answer":"عید کے لیے امی کی طرف سے لذیذ پکوان تیار کیے گئے ہیں۔","possible_variations":["عید کے لیے امی کی جانب سے لذیذ پکوان تیار کیے گئے ہیں۔","عید کے لیے امی کے ذریعے لذیذ پکوان تیار کیے گئے ہیں۔"]},
+  {"id":27,"instruction":"Transform the sentence into Passive Voice.","urdu_sentence":"پولیس نے ٹریفک قوانین کی خلاف ورزی پر بھاری جرمانہ کیا۔","prompt":"End the sentence with: 'جرمانہ کیا گیا۔'","answer":"ٹریفک قوانین کی خلاف ورزی پر پولیس کی جانب سے بھاری جرمانہ کیا گیا۔","possible_variations":["ٹریفک قوانین کی خلاف ورزی پر پولیس کے ذریعے بھاری جرمانہ کیا گیا۔","ٹریفک قوانین کی خلاف ورزی پر پولیس کی طرف سے بھاری جرمانہ کیا گیا۔"]},
+  {"id":28,"instruction":"Transform the sentence into Passive Voice.","urdu_sentence":"انجینئرز نے توانائی کے بحران پر قابو پانے کے لیے نیا منصوبہ بنایا۔","prompt":"End the sentence with: 'منصوبہ بنایا گیا۔'","answer":"توانائی کے بحران پر قابو پانے کے لیے انجینئرز کے ذریعے نیا منصوبہ بنایا گیا۔","possible_variations":["توانائی کے بحران پر قابو پانے کے لیے انجینئرز کی جانب سے نیا منصوبہ بنایا گیا۔","توانائی کے بحران پر قابو پانے کے لیے انجینئرز کی طرف سے نیا منصوبہ بنایا گیا۔"]},
+  {"id":29,"instruction":"Transform the sentence into Passive Voice.","urdu_sentence":"فنکاروں نے لوک ورثہ میلے میں خوبصورت رقص پیش کیے۔","prompt":"End the sentence with: 'رقص پیش کیے گئے۔'","answer":"لوک ورثہ میلے میں فنکاروں کی جانب سے خوبصورت رقص پیش کیے گئے۔","possible_variations":["لوک ورثہ میلے میں فنکاروں کے ذریعے خوبصورت رقص پیش کیے گئے۔","لوک ورثہ میلے میں فنکاروں کی طرف سے خوبصورت رقص پیش کیے گئے۔"]},
+  {"id":30,"instruction":"Transform the sentence into Passive Voice.","urdu_sentence":"لائبریرین نے تمام نئی کتابوں کو الماریوں میں ترتیب دیا۔","prompt":"End the sentence with: 'ترتیب دیا گیا۔'","answer":"تمام نئی کتابوں کو لائبریرین کے ذریعے الماریوں میں ترتیب دیا گیا۔","possible_variations":["تمام نئی کتابوں کو لائبریرین کی جانب سے الماریوں میں ترتیب دیا گیا۔","تمام نئی کتابوں کو لائبریرین کی طرف سے الماریوں میں ترتیب دیا گیا۔"]},
+  {"id":31,"instruction":"Transform the sentence into Passive Voice.","urdu_sentence":"کمپنی نے پچھلے سال کے مقابلے میں زیادہ منافع کمایا ہے۔","prompt":"End the sentence with: 'منافع کمایا گیا ہے۔'","answer":"پچھلے سال کے مقابلے میں کمپنی کی طرف سے زیادہ منافع کمایا گیا ہے۔","possible_variations":["پچھلے سال کے مقابلے میں کمپنی کی جانب سے زیادہ منافع کمایا گیا ہے۔","پچھلے سال کے مقابلے میں کمپنی کے ذریعے زیادہ منافع کمایا گیا ہے۔"]},
+  {"id":32,"instruction":"Transform the sentence into Passive Voice.","urdu_sentence":"سائنسدانوں نے شمسی توانائی سے چلنے والا انجن تیار کر لیا۔","prompt":"End the sentence with: 'تیار کر لیا گیا۔'","answer":"شمسی توانائی سے چلنے والا انجن سائنسدانوں کی جانب سے تیار کر لیا گیا۔","possible_variations":["شمسی توانائی سے چلنے والا انجن سائنسدانوں کے ذریعے تیار کر لیا گیا۔","شمسی توانائی سے چلنے والا انجن سائنسدانوں کی طرف سے تیار کر لیا گیا۔"]},
+  {"id":33,"instruction":"Transform the sentence into Passive Voice.","urdu_sentence":"بچوں نے صفائی ستھرائی کی اہمیت پر تقاریر کیں۔","prompt":"End the sentence with: 'تقاریر کی گئیں۔'","answer":"صفائی ستھرائی کی اہمیت پر بچوں کی طرف سے تقاریر کی گئیں۔","possible_variations":["صفائی ستھرائی کی اہمیت پر بچوں کی جانب سے تقاریر کی گئیں۔","صفائی ستھرائی کی اہمیت پر بچوں کے ذریعے تقاریر کی گئیں۔"]},
+  {"id":34,"instruction":"Transform the sentence into Passive Voice.","urdu_sentence":"دکاندار نے گاہک کو خراب مال واپس کرنے کی اجازت دی۔","prompt":"End the sentence with: 'اجازت دی گئی۔'","answer":"گاہک کو دکاندار کی جانب سے خراب مال واپس کرنے کی اجازت دی گئی۔","possible_variations":["گاہک کو دکاندار کے ذریعے خراب مال واپس کرنے کی اجازت دی گئی۔","گاہک کو دکاندار کی طرف سے خراب مال واپس کرنے کی اجازت دی گئی۔"]},
+  {"id":35,"instruction":"Transform the sentence into Passive Voice.","urdu_sentence":"ڈرائیور نے ایمرجنسی بریک لگا کر حادثے کو ٹالا۔","prompt":"End the sentence with: 'حادثے کو ٹالا گیا۔'","answer":"ایمرجنسی بریک لگا کر ڈرائیور کے ذریعے حادثے کو ٹالا گیا۔","possible_variations":["ایمرجنسی بریک لگا کر ڈرائیور کی جانب سے حادثے کو ٹالا گیا۔","ایمرجنسی بریک لگا کر ڈرائیور کی طرف سے حادثے کو ٹالا گیا۔"]},
+  {"id":36,"instruction":"Transform the sentence into Passive Voice.","urdu_sentence":"آئی ٹی ماہرین نے ویب سائٹ کو ہیکنگ سے محفوظ بنایا۔","prompt":"End the sentence with: 'محفوظ بنایا گیا۔'","answer":"آئی ٹی ماہرین کی طرف سے ویب سائٹ کو ہیکنگ سے محفوظ بنایا گیا۔","possible_variations":["آئی ٹی ماہرین کی جانب سے ویب سائٹ کو ہیکنگ سے محفوظ بنایا گیا۔","آئی ٹی ماہرین کے ذریعے ویب سائٹ کو ہیکنگ سے محفوظ بنایا گیا۔"]},
+  {"id":37,"instruction":"Transform the sentence into Passive Voice.","urdu_sentence":"شاعر نے محفل میں اپنی تازہ ترین نظم سنائی۔","prompt":"End the sentence with: 'نظم سنائی گئی۔'","answer":"محفل میں شاعر کی جانب سے تازہ ترین نظم سنائی گئی۔","possible_variations":["محفل میں شاعر کے ذریعے تازہ ترین نظم سنائی گئی۔","محفل میں شاعر کی طرف سے تازہ ترین نظم سنائی گئی۔"]},
+  {"id":38,"instruction":"Transform the sentence into Passive Voice.","urdu_sentence":"بلدیاتی اداروں نے تجاوزات کے خلاف آپریشن شروع کیا۔","prompt":"End the sentence with: 'شروع کیا گیا۔'","answer":"تجاوزات کے خلاف بلدیاتی اداروں کے ذریعے آپریشن شروع کیا گیا۔","possible_variations":["تجاوزات کے خلاف بلدیاتی اداروں کی جانب سے آپریشن شروع کیا گیا۔","تجاوزات کے خلاف بلدیاتی اداروں کی طرف سے آپریشن شروع کیا گیا۔"]},
+  {"id":39,"instruction":"Transform the sentence into Passive Voice.","urdu_sentence":"ہم نے پچھلے اتوار سمندر کی سیر کا پروگرام بنایا۔","prompt":"End the sentence with: 'پروگرام بنایا گیا۔'","answer":"ہماری جانب سے پچھلے اتوار سمندر کی سیر کا پروگرام بنایا گیا۔","possible_variations":["پچھلے اتوار سمندر کی سیر کا پروگرام ہم سے بنایا گیا (less common)","ہماری طرف سے پچھلے اتوار سمندر کی سیر کا پروگرام بنایا گیا۔"]},
+  {"id":40,"instruction":"Transform the sentence into Passive Voice.","urdu_sentence":"خانساماں نے مہمانوں کے لیے روایتی میٹھا تیار کیا۔","prompt":"End the sentence with: 'تیار کیا گیا۔'","answer":"مہمانوں کے لیے خانساماں کی طرف سے روایتی میٹھا تیار کیا گیا۔","possible_variations":["مہمانوں کے لیے خانساماں کی جانب سے روایتی میٹھا تیار کیا گیا۔","مہمانوں کے لیے خانساماں کے ذریعے روایتی میٹھا تیار کیا گیا۔"]},
+  {"id":41,"instruction":"Transform the sentence into Passive Voice.","urdu_sentence":"فوج نے سیلاب میں گھرے سینکڑوں افراد کو محفوظ مقام پر منتقل کیا۔","prompt":"End the sentence with: 'منتقل کیا گیا۔'","answer":"سیلاب میں گھرے سینکڑوں افراد کو فوج کے ذریعے محفوظ مقام پر منتقل کیا گیا۔","possible_variations":["سیلاب میں گھرے سینکڑوں افراد کو فوج کی جانب سے محفوظ مقام پر منتقل کیا گیا۔","سیلاب میں گھرے سینکڑوں افراد کو فوج کی طرف سے محفوظ مقام پر منتقل کیا گیا۔"]},
+  {"id":42,"instruction":"Transform the sentence into Passive Voice.","urdu_sentence":"حکومت نے پیٹرولیم مصنوعات کی قیمتوں میں کمی کا اعلان کیا۔","prompt":"End the sentence with: 'اعلان کیا گیا۔'","answer":"پیٹرولیم مصنوعات کی قیمتوں میں کمی کا اعلان حکومت کی جانب سے کیا گیا۔","possible_variations":["پیٹرولیم مصنوعات کی قیمتوں میں کمی کا اعلان حکومت کے ذریعے کیا گیا۔","پیٹرولیم مصنوعات کی قیمتوں میں کمی کا اعلان حکومت کی طرف سے کیا گیا۔"]},
+  {"id":43,"instruction":"Transform the sentence into Passive Voice.","urdu_sentence":"استاد نے امتحان میں نقل کرنے والے طلبہ کو جرمانہ کیا۔","prompt":"End the sentence with: 'جرمانہ کیا گیا۔'","answer":"امتحان میں نقل کرنے والے طلبہ کو استاد کی طرف سے جرمانہ کیا گیا۔","possible_variations":["امتحان میں نقل کرنے والے طلبہ کو استاد کی جانب سے جرمانہ کیا گیا۔","امتحان میں نقل کرنے والے طلبہ کو استاد کے ذریعے جرمانہ کیا گیا۔"]},
+  {"id":44,"instruction":"Transform the sentence into Passive Voice.","urdu_sentence":"کمپنی نے صارفین کو بہتر سروس فراہم کرنے کا وعدہ کیا ہے۔","prompt":"End the sentence with: 'وعدہ کیا گیا ہے۔'","answer":"کمپنی کی جانب سے صارفین کو بہتر سروس فراہم کرنے کا وعدہ کیا گیا ہے۔","possible_variations":["صارفین کو بہتر سروس فراہم کرنے کا وعدہ کمپنی کے ذریعے کیا گیا ہے۔","صارفین کو بہتر سروس فراہم کرنے کا وعدہ کمپنی کی طرف سے کیا گیا ہے۔"]},
+  {"id":45,"instruction":"Transform the sentence into Passive Voice.","urdu_sentence":"بچوں نے گھر کی صفائی میں والدین کی مدد کی۔","prompt":"End the sentence with: 'مدد کی گئی۔'","answer":"گھر کی صفائی میں بچوں کے ذریعے والدین کی مدد کی گئی۔","possible_variations":["گھر کی صفائی میں بچوں کی جانب سے والدین کی مدد کی گئی۔","گھر کی صفائی میں بچوں کی طرف سے والدین کی مدد کی گئی۔"]},
+  {"id":46,"instruction":"Transform the sentence into Passive Voice.","urdu_sentence":"آرکیٹیکٹ نے جدید طرزِ تعمیر کا ایک خوبصورت ڈیزائن بنایا۔","prompt":"End the sentence with: 'ڈیزائن بنایا گیا۔'","answer":"جدید طرزِ تعمیر کا ایک خوبصورت ڈیزائن آرکیٹیکٹ کی جانب سے بنایا گیا۔","possible_variations":["جدید طرزِ تعمیر کا ایک خوبصورت ڈیزائن آرکیٹیکٹ کے ذریعے بنایا گیا۔","جدید طرزِ تعمیر کا ایک خوبصورت ڈیزائن آرکیٹیکٹ کی طرف سے بنایا گیا۔"]},
+  {"id":47,"instruction":"Transform the sentence into Passive Voice.","urdu_sentence":"پولیس نے مشتبہ افراد کے گرد گھیرا تنگ کر دیا ہے۔","prompt":"End the sentence with: 'تنگ کر دیا گیا ہے۔'","answer":"مشتبہ افراد کے گرد پولیس کی طرف سے گھیرا تنگ کر دیا گیا ہے۔","possible_variations":["مشتبہ افراد کے گرد پولیس کی جانب سے گھیرا تنگ کر دیا گیا ہے۔","مشتبہ افراد کے گرد پولیس کے ذریعے گھیرا تنگ کر دیا گیا ہے۔"]},
+  {"id":48,"instruction":"Transform the sentence into Passive Voice.","urdu_sentence":"سائنسدانوں نے نئی کہکشاں دریافت کرنے کا دعویٰ کیا ہے۔","prompt":"End the sentence with: 'دعویٰ کیا گیا ہے۔'","answer":"نئی کہکشاں دریافت کرنے کا دعویٰ سائنسدانوں کی جانب سے کیا گیا ہے۔","possible_variations":["نئی کہکشاں دریافت کرنے کا دعویٰ سائنسدانوں کے ذریعے کیا گیا ہے۔","نئی کہکشاں دریافت کرنے کا دعویٰ سائنسدانوں کی طرف سے کیا گیا ہے۔"]},
+  {"id":49,"instruction":"Transform the sentence into Passive Voice.","urdu_sentence":"باغباں نے تمام پودوں کی بروقت تراش خراش کی۔","prompt":"End the sentence with: 'تراش خراش کی گئی۔'","answer":"تمام پودوں کی بروقت تراش خراش باغباں کے ذریعے کی گئی۔","possible_variations":["تمام پودوں کی بروقت تراش خراش باغباں کی جانب سے کی گئی۔","تمام پودوں کی بروقت تراش خراش باغباں کی طرف سے کی گئی۔"]},
+  {"id":50,"instruction":"Transform the sentence into Passive Voice.","urdu_sentence":"آرگنائزر نے نمائش میں شرکت کرنے والوں کو اسناد دیں۔","prompt":"End the sentence with: 'اسناد دی گئیں۔'","answer":"نمائش میں شرکت کرنے والوں کو آرگنائزر کی طرف سے اسناد دی گئیں۔","possible_variations":["نمائش میں شرکت کرنے والوں کو آرگنائزر کی جانب سے اسناد دی گئیں۔","نمائش میں شرکت کرنے والوں کو آرگنائزر کے ذریعے اسناد دی گئیں۔"]}
+];
+
+// Direct–Indirect set (from Directindirect.json)
+var directIndirectSet = [
+  {"id":1,"instruction":"Transform the sentence from Direct to Indirect Speech.","urdu_sentence":"استاد نے شاگرد سے کہا، \"میں کل تمھارا ٹیسٹ لوں گا۔\"","prompt":"Start with: 'استاد نے شاگرد سے کہا کہ...'","answer":"استاد نے شاگرد سے کہا کہ وہ اگلے دن اس کا ٹیسٹ لیں گے۔"},
+  {"id":2,"instruction":"Transform the sentence from Direct to Indirect Speech.","urdu_sentence":"احمد نے اپنے دوست سے پوچھا، \"کیا تم میرے ساتھ بازار چلو گے؟\"","prompt":"Start with: 'احمد نے اپنے دوست سے پوچھا کہ...'","answer":"احمد نے اپنے دوست سے پوچھا کہ کیا وہ اس کے ساتھ بازار چلے گا۔"},
+  {"id":3,"instruction":"Transform the sentence from Direct to Indirect Speech.","urdu_sentence":"والدہ نے بیٹی کو نصیحت کی، \"ہمیشہ سچ بولو۔\"","prompt":"Start with: 'والدہ نے بیٹی کو نصیحت کی کہ...'","answer":"والدہ نے بیٹی کو نصیحت کی کہ وہ ہمیشہ سچ بولے۔"},
+  {"id":4,"instruction":"Transform the sentence from Direct to Indirect Speech.","urdu_sentence":"ڈاکٹر نے مریض سے کہا، \"آپ کو آرام کی سخت ضرورت ہے۔\"","prompt":"Start with: 'ڈاکٹر نے مریض کو بتایا کہ...'","answer":"ڈاکٹر نے مریض کو بتایا کہ اسے آرام کی سخت ضرورت ہے۔"},
+  {"id":5,"instruction":"Transform the sentence from Direct to Indirect Speech.","urdu_sentence":"مزدور نے مالک سے کہا، \"آج میں بہت تھک گیا ہوں۔\"","prompt":"Start with: 'مزدور نے مالک سے کہا کہ...'","answer":"مزدور نے مالک سے کہا کہ اس دن وہ بہت تھک گیا تھا۔"},
+  {"id":6,"instruction":"Transform the sentence from Direct to Indirect Speech.","urdu_sentence":"افسر نے کلرک کو حکم دیا، \"ابھی تمام فائلیں میرے پاس لاؤ۔\"","prompt":"Start with: 'افسر نے کلرک کو حکم دیا کہ...'","answer":"افسر نے کلرک کو حکم دیا کہ اسی وقت تمام فائلیں اس کے پاس لائے۔"},
+  {"id":7,"instruction":"Transform the sentence from Direct to Indirect Speech.","urdu_sentence":"بچے نے اپنی ماں سے کہا، \"مجھے بھوک لگی ہے۔\"","prompt":"Start with: 'بچے نے اپنی ماں کو بتایا کہ...'","answer":"بچے نے اپنی ماں کو بتایا کہ اسے بھوک لگی ہے۔"},
+  {"id":8,"instruction":"Transform the sentence from Direct to Indirect Speech.","urdu_sentence":"مسافر نے قلی سے پوچھا، \"گاڑی کتنے بجے روانہ ہوگی؟\"","prompt":"Start with: 'مسافر نے قلی سے دریافت کیا کہ...'","answer":"مسافر نے قلی سے دریافت کیا کہ گاڑی کتنے بجے روانہ ہوگی۔"},
+  {"id":9,"instruction":"Transform the sentence from Direct to Indirect Speech.","urdu_sentence":"سیاح نے گائیڈ سے کہا، \"یہ عمارت بہت قدیم لگتی ہے۔\"","prompt":"Start with: 'سیاح نے گائیڈ سے کہا کہ...'","answer":"سیاح نے گائیڈ سے کہا کہ وہ عمارت بہت قدیم لگتی تھی۔"},
+  {"id":10,"instruction":"Transform the sentence from Direct to Indirect Speech.","urdu_sentence":"لڑکے نے اپنے ابا سے کہا، \"میں امتحان میں اول آؤں گا۔\"","prompt":"Start with: 'لڑکے نے اپنے ابا کو یقین دلایا کہ...'","answer":"لڑکے نے اپنے ابا کو یقین دلایا کہ وہ امتحان میں اول آئے گا۔"},
+  {"id":11,"instruction":"Transform the sentence from Direct to Indirect Speech.","urdu_sentence":"استانی نے لڑکیوں سے کہا، \"شور مت کرو۔\"","prompt":"Start with: 'استانی نے لڑکیوں کو منع کیا کہ...'","answer":"استانی نے لڑکیوں کو منع کیا کہ وہ شور نہ کریں۔"},
+  {"id":12,"instruction":"Transform the sentence from Direct to Indirect Speech.","urdu_sentence":"اس نے مجھ سے پوچھا، \"تم کہاں رہتے ہو؟\"","prompt":"Start with: 'اس نے مجھ سے دریافت کیا کہ...'","answer":"اس نے مجھ سے دریافت کیا کہ میں کہاں رہتا ہوں۔"},
+  {"id":13,"instruction":"Transform the sentence from Direct to Indirect Speech.","urdu_sentence":"باپ نے بیٹے سے کہا، \"محنت کرو گے تو کامیاب ہو گے۔\"","prompt":"Start with: 'باپ نے بیٹے کو سمجھایا کہ...'","answer":"باپ نے بیٹے کو سمجھایا کہ اگر وہ محنت کرے گا تو کامیاب ہوگا۔"},
+  {"id":14,"instruction":"Transform the sentence from Direct to Indirect Speech.","urdu_sentence":"مالی نے بچوں سے کہا، \"پھول توڑنا منع ہے۔\"","prompt":"Start with: 'مالی نے بچوں کو بتایا کہ...'","answer":"مالی نے بچوں کو بتایا کہ پھول توڑنا منع ہے۔"},
+  {"id":15,"instruction":"Transform the sentence from Direct to Indirect Speech.","urdu_sentence":"کپتان نے کھلاڑیوں سے کہا، \"ہمیں ہر حال میں یہ میچ جیتنا ہے۔\"","prompt":"Start with: 'کپتان نے کھلاڑیوں کو جوش دلاتے ہوئے کہا کہ...'","answer":"کپتان نے کھلاڑیوں کو جوش دلاتے ہوئے کہا کہ انھیں ہر حال میں وہ میچ جیتنا ہے۔"},
+  {"id":16,"instruction":"Transform the sentence from Direct to Indirect Speech.","urdu_sentence":"اس نے کہا، \"کاش میں امیر ہوتا!\"","prompt":"Start with: 'اس نے تمنا کی کہ...'","answer":"اس نے تمنا کی کہ کاش وہ امیر ہوتا۔"},
+  {"id":17,"instruction":"Transform the sentence from Direct to Indirect Speech.","urdu_sentence":"درزی نے گاہک سے کہا، \"آپ کے کپڑے کل تک تیار ہو جائیں گے۔\"","prompt":"Start with: 'درزی نے گاہک کو یقین دلایا کہ...'","answer":"درزی نے گاہک کو یقین دلایا کہ اس کے کپڑے اگلے دن تک تیار ہو جائیں گے۔"},
+  {"id":18,"instruction":"Transform the sentence from Direct to Indirect Speech.","urdu_sentence":"پولیس والے نے ڈرائیور سے کہا، \"اپنا لائسنس دکھاؤ۔\"","prompt":"Start with: 'پولیس والے نے ڈرائیور کو حکم دیا کہ...'","answer":"پولیس والے نے ڈرائیور کو حکم دیا کہ وہ اپنا لائسنس دکھائے۔"},
+  {"id":19,"instruction":"Transform the sentence from Direct to Indirect Speech.","urdu_sentence":"مریض نے نرس سے پوچھا، \"کیا ڈاکٹر صاحب آگئے ہیں؟\"","prompt":"Start with: 'مریض نے نرس سے دریافت کیا کہ...'","answer":"مریض نے نرس سے دریافت کیا کہ کیا ڈاکٹر صاحب آگئے ہیں۔"},
+  {"id":20,"instruction":"Transform the sentence from Direct to Indirect Speech.","urdu_sentence":"بھکاری نے راہگیر سے کہا، \"اللہ کے نام پر کچھ دے دو۔\"","prompt":"Start with: 'بھکاری نے راہگیر سے التجا کی کہ...'","answer":"بھکاری نے راہگیر سے التجا کی کہ وہ اسے اللہ کے نام پر کچھ دے دے۔"},
+  {"id":21,"instruction":"Transform the sentence from Direct to Indirect Speech.","urdu_sentence":"دادا جان نے بچوں سے کہا، \"کہانی سننے کے لیے تیار ہو جاؤ۔\"","prompt":"Start with: 'دادا جان نے بچوں کو ہدایت کی کہ...'","answer":"دادا جان نے بچوں کو ہدایت کی کہ وہ کہانی سننے کے لیے تیار ہو جائیں۔"},
+  {"id":22,"instruction":"Transform the sentence from Direct to Indirect Speech.","urdu_sentence":"اس نے مجھ سے کہا، \"تمھاری مدد کرنے پر میں تمھارا شکر گزار ہوں۔\"","prompt":"Start with: 'اس نے میرا شکریہ ادا کرتے ہوئے کہا کہ...'","answer":"اس نے میرا شکریہ ادا کرتے ہوئے کہا کہ وہ میری مدد کرنے پر میرا شکر گزار تھا۔"},
+  {"id":23,"instruction":"Transform the sentence from Direct to Indirect Speech.","urdu_sentence":"نوکر نے مالک سے پوچھا، \"کیا میں بازار سے سبزی لے آؤں؟\"","prompt":"Start with: 'نوکر نے مالک سے اجازت مانگی کہ...'","answer":"نوکر نے مالک سے اجازت مانگی کہ کیا وہ بازار سے سبزی لے آئے۔"},
+  {"id":24,"instruction":"Transform the sentence from Direct to Indirect Speech.","urdu_sentence":"نانی نے لڑکیوں سے کہا، \"وقت ضائع کرنا اچھی عادت نہیں ہے۔\"","prompt":"Start with: 'نانی نے لڑکیوں کو سمجھایا کہ...'","answer":"نانی نے لڑکیوں کو سمجھایا کہ وقت ضائع کرنا اچھی عادت نہیں ہے۔"},
+  {"id":25,"instruction":"Transform the sentence from Direct to Indirect Speech.","urdu_sentence":"منیجر نے عملے سے کہا، \"کل دفتر بند رہے گا۔\"","prompt":"Start with: 'منیجر نے عملے کو مطلع کیا کہ...'","answer":"منیجر نے عملے کو مطلع کیا کہ اگلے دن دفتر بند رہے گا۔"},
+  {"id":26,"instruction":"Transform the sentence from Direct to Indirect Speech.","urdu_sentence":"اس نے افسوس سے کہا، \"ہائے! میں میچ ہار گیا۔\"","prompt":"Start with: 'اس نے افسوس کا اظہار کیا کہ...'","answer":"اس نے افسوس کا اظہار کیا کہ وہ میچ ہار گیا تھا۔"},
+  {"id":27,"instruction":"Transform the sentence from Direct to Indirect Speech.","urdu_sentence":"دوست نے دوست سے کہا، \"آؤ! ہم مل کر پڑھائی کریں۔\"","prompt":"Start with: 'دوست نے اپنے دوست کو مشورہ دیا کہ...'","answer":"دوست نے اپنے دوست کو مشورہ دیا کہ وہ مل کر پڑھائی کریں۔"},
+  {"id":28,"instruction":"Transform the sentence from Direct to Indirect Speech.","urdu_sentence":"استاد نے کہا، \"زمین سورج کے گرد گھومتی ہے۔\"","prompt":"Start with: 'استاد نے بتایا کہ...'","answer":"استاد نے بتایا کہ زمین سورج کے گرد گھومتی ہے۔"},
+  {"id":29,"instruction":"Transform the sentence from Direct to Indirect Speech.","urdu_sentence":"بچی نے روتے ہوئے کہا، \"میرا کھلونا ٹوٹ گیا ہے۔\"","prompt":"Start with: 'بچی نے روتے ہوئے بتایا کہ...'","answer":"بچی نے روتے ہوئے بتایا کہ اس کا کھلونا ٹوٹ گیا ہے۔"},
+  {"id":30,"instruction":"Transform the sentence from Direct to Indirect Speech.","urdu_sentence":"اس نے پوچھا، \"کیا آپ کل یہاں آئیں گے؟\"","prompt":"Start with: 'اس نے دریافت کیا کہ...'","answer":"اس نے دریافت کیا کہ کیا میں اگلے دن وہاں آؤں گا۔"},
+  {"id":31,"instruction":"Transform the sentence from Direct to Indirect Speech.","urdu_sentence":"افسر نے چوکیدار سے کہا، \"دروازہ بند کر دو۔\"","prompt":"Start with: 'افسر نے چوکیدار کو حکم دیا کہ...'","answer":"افسر نے چوکیدار کو حکم دیا کہ وہ دروازہ بند کر دے۔"},
+  {"id":32,"instruction":"Transform the sentence from Direct to Indirect Speech.","urdu_sentence":"سارہ نے کہا، \"مجھے اپنی سہیلی کی شادی پر جانا ہے۔\"","prompt":"Start with: 'سارہ نے بتایا کہ...'","answer":"سارہ نے بتایا کہ اسے اپنی سہیلی کی شادی پر جانا ہے۔"},
+  {"id":33,"instruction":"Transform the sentence from Direct to Indirect Speech.","urdu_sentence":"باپ نے بیٹے سے کہا، \"بڑوں کا احترام کرنا سیکھو۔\"","prompt":"Start with: 'باپ نے بیٹے کو ہدایت کی کہ...'","answer":"باپ نے بیٹے کو ہدایت کی کہ وہ بڑوں کا احترام کرنا سیکھے۔"},
+  {"id":34,"instruction":"Transform the sentence from Direct to Indirect Speech.","urdu_sentence":"اس نے فخر سے کہا، \"ہم نے دشمن کو شکست دے دی ہے۔\"","prompt":"Start with: 'اس نے فخر سے بتایا کہ...'","answer":"اس نے فخر سے بتایا کہ انھوں نے دشمن کو شکست دے دی ہے۔"},
+  {"id":35,"instruction":"Transform the sentence from Direct to Indirect Speech.","urdu_sentence":"دکاندار نے گاہک سے کہا، \"قیمتوں میں کمی نہیں ہوسکتی۔\"","prompt":"Start with: 'دکاندار نے گاہک کو جواب دیا کہ...'","answer":"دکاندار نے گاہک کو جواب دیا کہ قیمتوں میں کمی نہیں ہوسکتی۔"},
+  {"id":36,"instruction":"Transform the sentence from Direct to Indirect Speech.","urdu_sentence":"ماں نے بیٹے سے پوچھا، \"تم اتنی دیر سے کیوں آئے؟\"","prompt":"Start with: 'ماں نے بیٹے سے وجہ دریافت کی کہ...'","answer":"ماں نے بیٹے سے وجہ دریافت کی کہ وہ اتنی دیر سے کیوں آیا تھا۔"},
+  {"id":37,"instruction":"Transform the sentence from Direct to Indirect Speech.","urdu_sentence":"ہم نے کہا، \"آج موسم بہت سہانا ہے۔\"","prompt":"Start with: 'ہم نے کہا کہ...'","answer":"ہم نے کہا کہ اس دن موسم بہت سہانا تھا۔"},
+  {"id":38,"instruction":"Transform the sentence from Direct to Indirect Speech.","urdu_sentence":"اس نے مجھ سے پوچھا، \"کیا تم نے اپنا ہوم ورک مکمل کر لیا ہے؟\"","prompt":"Start with: 'اس نے مجھ سے دریافت کیا کہ...'","answer":"اس نے مجھ سے دریافت کیا کہ کیا میں نے اپنا ہوم ورک مکمل کر لیا تھا۔"},
+  {"id":39,"instruction":"Transform the sentence from Direct to Indirect Speech.","urdu_sentence":"حکیم نے مریض سے کہا، \"کڑوی دوا پینا تمھاری صحت کے لیے ضروری ہے۔\"","prompt":"Start with: 'حکیم نے مریض کو مشورہ دیا کہ...'","answer":"حکیم نے مریض کو مشورہ دیا کہ کڑوی دوا پینا اس کی صحت کے لیے ضروری ہے۔"},
+  {"id":40,"instruction":"Transform the sentence from Direct to Indirect Speech.","urdu_sentence":"اس نے خوشی سے کہا، \"کتنا خوبصورت منظر ہے!\"","prompt":"Start with: 'اس نے حیرت اور خوشی سے کہا کہ...'","answer":"اس نے حیرت اور خوشی سے کہا کہ وہ منظر بہت خوبصورت تھا۔"},
+  {"id":41,"instruction":"Transform the sentence from Direct to Indirect Speech.","urdu_sentence":"بڑے بھائی نے چھوٹے بھائی سے کہا، \"میرا موبائل مت چھونا۔\"","prompt":"Start with: 'بڑے بھائی نے چھوٹے بھائی کو خبردار کیا کہ...'","answer":"بڑے بھائی نے چھوٹے بھائی کو خبردار کیا کہ وہ اس کا موبائل نہ چھوئے۔"},
+  {"id":42,"instruction":"Transform the sentence from Direct to Indirect Speech.","urdu_sentence":"پڑوسی نے کہا، \"ہم کل نئے گھر میں منتقل ہو جائیں گے۔\"","prompt":"Start with: 'پڑوسی نے مطلع کیا کہ...'","answer":"پڑوسی نے مطلع کیا کہ وہ اگلے دن نئے گھر میں منتقل ہو جائیں گے۔"},
+  {"id":43,"instruction":"Transform the sentence from Direct to Indirect Speech.","urdu_sentence":"اس نے کہا، \"میں تمھاری کامیابی پر بہت خوش ہوں۔\"","prompt":"Start with: 'اس نے خوشی کا اظہار کیا کہ...'","answer":"اس نے خوشی کا اظہار کیا کہ وہ میری کامیابی پر بہت خوش ہے۔"},
+  {"id":44,"instruction":"Transform the sentence from Direct to Indirect Speech.","urdu_sentence":"مالک نے نوکر سے پوچھا، \"تم اتنے دن کہاں غائب رہے؟\"","prompt":"Start with: 'مالک نے نوکر سے باز پرس کی کہ...'","answer":"مالک نے نوکر سے باز پرس کی کہ وہ اتنے دن کہاں غائب رہا تھا۔"},
+  {"id":45,"instruction":"Transform the sentence from Direct to Indirect Speech.","urdu_sentence":"دوست نے دعوت دی، \"کل میرے گھر کھانے پر ضرور آنا۔\"","prompt":"Start with: 'دوست نے کھانے پر مدعو کرتے ہوئے کہا کہ...'","answer":"دوست نے کھانے پر مدعو کرتے ہوئے کہا کہ اگلے دن اس کے گھر کھانے پر ضرور آنا۔"},
+  {"id":46,"instruction":"Transform the sentence from Direct to Indirect Speech.","urdu_sentence":"استاد نے کہا، \"خاموشی سے اپنا کام کرو۔\"","prompt":"Start with: 'استاد نے حکم دیا کہ...'","answer":"استاد نے حکم دیا کہ وہ خاموشی سے اپنا کام کرے۔"},
+  {"id":47,"instruction":"Transform the sentence from Direct to Indirect Speech.","urdu_sentence":"اس نے مجھ سے کہا، \"تمھارا رویہ مجھے پسند نہیں۔\"","prompt":"Start with: 'اس نے ناراضگی سے بتایا کہ...'","answer":"اس نے ناراضگی سے بتایا کہ اسے میرا رویہ پسند نہیں۔"},
+  {"id":48,"instruction":"Transform the sentence from Direct to Indirect Speech.","urdu_sentence":"دادی نے دعا دی، \"جیتی رہو اور خوش رہو۔\"","prompt":"Start with: 'دادی نے دعا دیتے ہوئے کہا کہ...'","answer":"دادی نے دعا دیتے ہوئے کہا کہ وہ جیتی رہے اور خوش رہے۔"},
+  {"id":49,"instruction":"Transform the sentence from Direct to Indirect Speech.","urdu_sentence":"لڑکے نے پوچھا، \"کیا آپ کل کی چھٹی کا اعلان کریں گے؟\"","prompt":"Start with: 'لڑکے نے دریافت کیا کہ...'","answer":"لڑکے نے دریافت کیا کہ کیا وہ اگلے دن کی چھٹی کا اعلان کریں گے۔"},
+  {"id":50,"instruction":"Transform the sentence from Direct to Indirect Speech.","urdu_sentence":"پولیس افسر نے کہا، \"مجرم کو ہر حال میں گرفتار کرنا ہے۔\"","prompt":"Start with: 'پولیس افسر نے پختہ ارادے سے کہا کہ...'","answer":"پولیس افسر نے پختہ ارادے سے کہا کہ مجرم کو ہر حال میں گرفتار کرنا ہے۔"}
+];
+
+// Antonyms set (from Antonyms.json)
+var antonymsInst = "Rewrite the sentence using the antonym of the key word while keeping the meaning the same (usually by adding a negative).";
+var antonymsSet = [
+  {"id":1,"instruction":antonymsInst,"urdu_sentence":"یہ کام میرے لیے بہت آسان ہے۔","prompt":"لفظ 'آسان' کو تبدیل کریں۔","answer":"یہ کام میرے لیے بالکل مشکل نہیں ہے۔"},
+  {"id":2,"instruction":antonymsInst,"urdu_sentence":"وہ ایک بہت دیانتدار افسر ہے۔","prompt":"لفظ 'دیانتدار' کو تبدیل کریں۔","answer":"وہ ہرگز بددیانت افسر نہیں ہے۔"},
+  {"id":3,"instruction":antonymsInst,"urdu_sentence":"آج کا موسم بہت گرم ہے۔","prompt":"لفظ 'گرم' کو تبدیل کریں۔","answer":"آج کا موسم بالکل سرد نہیں ہے۔"},
+  {"id":4,"instruction":antonymsInst,"urdu_sentence":"احمد ایک بہادر لڑکا ہے۔","prompt":"لفظ 'بہادر' کو تبدیل کریں۔","answer":"احمد بزدل لڑکا نہیں ہے۔"},
+  {"id":5,"instruction":antonymsInst,"urdu_sentence":"تمھارا گھر اسکول سے بہت قریب ہے۔","prompt":"لفظ 'قریب' کو تبدیل کریں۔","answer":"تمھارا گھر اسکول سے دور نہیں ہے۔"},
+  {"id":6,"instruction":antonymsInst,"urdu_sentence":"یہ کپڑا بہت مہنگا ہے۔","prompt":"لفظ 'مہنگا' کو تبدیل کریں۔","answer":"یہ کپڑا سستا نہیں ہے۔"},
+  {"id":7,"instruction":antonymsInst,"urdu_sentence":"اسلم ہمیشہ سچ بولتا ہے۔","prompt":"لفظ 'سچ' کو تبدیل کریں۔","answer":"اسلم کبھی جھوٹ نہیں بولتا۔"},
+  {"id":8,"instruction":antonymsInst,"urdu_sentence":"یہ سوال بہت مختصر ہے۔","prompt":"لفظ 'مختصر' کو تبدیل کریں۔","answer":"یہ سوال طویل نہیں ہے۔"},
+  {"id":9,"instruction":antonymsInst,"urdu_sentence":"وہ ایک قدیم عمارت ہے۔","prompt":"لفظ 'قدیم' کو تبدیل کریں۔","answer":"وہ جدید عمارت نہیں ہے۔"},
+  {"id":10,"instruction":antonymsInst,"urdu_sentence":"کمرے میں بہت اندھیرا ہے۔","prompt":"لفظ 'اندھیرا' کو تبدیل کریں۔","answer":"کمرے میں بالکل روشنی نہیں ہے۔"},
+  {"id":11,"instruction":antonymsInst,"urdu_sentence":"میرا دوست بہت ہوشیار ہے۔","prompt":"لفظ 'ہوشیار' کو تبدیل کریں۔","answer":"میرا دوست نادان نہیں ہے۔"},
+  {"id":12,"instruction":antonymsInst,"urdu_sentence":"یہ لوہا بہت سخت ہے۔","prompt":"لفظ 'سخت' کو تبدیل کریں۔","answer":"یہ لوہا نرم نہیں ہے۔"},
+  {"id":13,"instruction":antonymsInst,"urdu_sentence":"ہمیں صاف پانی پینا چاہیے۔","prompt":"لفظ 'صاف' کو تبدیل کریں۔","answer":"ہمیں گندہ پانی نہیں پینا چاہیے۔"},
+  {"id":14,"instruction":antonymsInst,"urdu_sentence":"یہ راستہ بہت چوڑا ہے۔","prompt":"لفظ 'چوڑا' کو تبدیل کریں۔","answer":"یہ راستہ تنگ نہیں ہے۔"},
+  {"id":15,"instruction":antonymsInst,"urdu_sentence":"وہ لڑکی بہت حسین ہے۔","prompt":"لفظ 'حسین' کو تبدیل کریں۔","answer":"وہ لڑکی بدصورت نہیں ہے۔"},
+  {"id":16,"instruction":antonymsInst,"urdu_sentence":"تمھاری کامیابی یقینی ہے۔","prompt":"لفظ 'یقینی' کو تبدیل کریں۔","answer":"تمھاری کامیابی مشکوک نہیں ہے۔"},
+  {"id":17,"instruction":antonymsInst,"urdu_sentence":"یہ دودھ خالص ہے۔","prompt":"لفظ 'خالص' کو تبدیل کریں۔","answer":"یہ دودھ ناخالص نہیں ہے۔"},
+  {"id":18,"instruction":antonymsInst,"urdu_sentence":"وہ ایک طاقتور پہلوان ہے۔","prompt":"لفظ 'طاقتور' کو تبدیل کریں۔","answer":"وہ کمزور پہلوان نہیں ہے۔"},
+  {"id":19,"instruction":antonymsInst,"urdu_sentence":"امتحان کا نتیجہ مثبت رہا۔","prompt":"لفظ 'مثبت' کو تبدیل کریں۔","answer":"امتحان کا نتیجہ منفی نہیں رہا۔"},
+  {"id":20,"instruction":antonymsInst,"urdu_sentence":"یہ چھری بہت تیز ہے۔","prompt":"لفظ 'تیز' کو تبدیل کریں۔","answer":"یہ چھری کند نہیں ہے۔"},
+  {"id":21,"instruction":antonymsInst,"urdu_sentence":"وہ ہمیشہ وقت کی پابندی کرتا ہے۔","prompt":"لفظ 'پابندی' کو تبدیل کریں۔","answer":"وہ کبھی کام میں تاخیر نہیں کرتا۔"},
+  {"id":22,"instruction":antonymsInst,"urdu_sentence":"یہ بوجھ بہت ہلکا ہے۔","prompt":"لفظ 'ہلکا' کو تبدیل کریں۔","answer":"یہ بوجھ بھاری نہیں ہے۔"},
+  {"id":23,"instruction":antonymsInst,"urdu_sentence":"اس کا رویہ دوستانہ تھا۔","prompt":"لفظ 'دوستانہ' کو تبدیل کریں۔","answer":"اس کا رویہ جارحانہ نہیں تھا۔"},
+  {"id":24,"instruction":antonymsInst,"urdu_sentence":"کمرہ بالکل صاف ستھرا ہے۔","prompt":"لفظ 'صاف ستھرا' کو تبدیل کریں۔","answer":"کمرہ غلیظ نہیں ہے۔"},
+  {"id":25,"instruction":antonymsInst,"urdu_sentence":"یہ پھل میٹھا ہے۔","prompt":"لفظ 'میٹھا' کو تبدیل کریں۔","answer":"یہ پھل کڑوا نہیں ہے۔"},
+  {"id":26,"instruction":antonymsInst,"urdu_sentence":"وہ ایک امیر تاجر ہے۔","prompt":"لفظ 'امیر' کو تبدیل کریں۔","answer":"وہ غریب تاجر نہیں ہے۔"},
+  {"id":27,"instruction":antonymsInst,"urdu_sentence":"دریا کا پانی گہرا ہے۔","prompt":"لفظ 'گہرا' کو تبدیل کریں۔","answer":"دریا کا پانی پایاب نہیں ہے۔"},
+  {"id":28,"instruction":antonymsInst,"urdu_sentence":"نئی کار بہت آرام دہ ہے۔","prompt":"لفظ 'آرام دہ' کو تبدیل کریں۔","answer":"نئی کار تکلیف دہ نہیں ہے۔"},
+  {"id":29,"instruction":antonymsInst,"urdu_sentence":"وہ ایک مشہور کھلاڑی ہے۔","prompt":"لفظ 'مشہور' کو تبدیل کریں۔","answer":"وہ گمنام کھلاڑی نہیں ہے۔"},
+  {"id":30,"instruction":antonymsInst,"urdu_sentence":"تمھاری بات بالکل سچ ہے۔","prompt":"لفظ 'سچ' کو تبدیل کریں۔","answer":"تمھاری بات غلط نہیں ہے۔"},
+  {"id":31,"instruction":antonymsInst,"urdu_sentence":"یہ کپڑا بہت ملائم ہے۔","prompt":"لفظ 'ملائم' کو تبدیل کریں۔","answer":"یہ کپڑا کھردرا نہیں ہے۔"},
+  {"id":32,"instruction":antonymsInst,"urdu_sentence":"وہ ایک تجربہ کار مکینک ہے۔","prompt":"لفظ 'تجربہ کار' کو تبدیل کریں۔","answer":"وہ اناڑی مکینک نہیں ہے۔"},
+  {"id":33,"instruction":antonymsInst,"urdu_sentence":"آج کل امن و امان کی صورتحال بہتر ہے۔","prompt":"لفظ 'بہتر' کو تبدیل کریں۔","answer":"آج کل امن و امان کی صورتحال خراب نہیں ہے۔"},
+  {"id":34,"instruction":antonymsInst,"urdu_sentence":"یہ دیوار بہت اونچی ہے۔","prompt":"لفظ 'اونچی' کو تبدیل کریں۔","answer":"یہ دیوار نیچی نہیں ہے۔"},
+  {"id":35,"instruction":antonymsInst,"urdu_sentence":"وہ مجھ سے محبت کرتا ہے۔","prompt":"لفظ 'محبت' کو تبدیل کریں۔","answer":"وہ مجھ سے نفرت نہیں کرتا۔"},
+  {"id":36,"instruction":antonymsInst,"urdu_sentence":"یہ کھانا تازہ ہے۔","prompt":"لفظ 'تازہ' کو تبدیل کریں۔","answer":"یہ کھانا باسی نہیں ہے۔"},
+  {"id":37,"instruction":antonymsInst,"urdu_sentence":"اس نے اپنی غلطی تسلیم کر لی ہے۔","prompt":"لفظ 'تسلیم' کو تبدیل کریں۔","answer":"اس نے اپنی غلطی سے انکار نہیں کیا ہے۔"},
+  {"id":38,"instruction":antonymsInst,"urdu_sentence":"وہ ایک صابر انسان ہے۔","prompt":"لفظ 'صابر' کو تبدیل کریں۔","answer":"وہ بے صبر انسان نہیں ہے۔"},
+  {"id":39,"instruction":antonymsInst,"urdu_sentence":"یہ کام قانونی ہے۔","prompt":"لفظ 'قانونی' کو تبدیل کریں۔","answer":"یہ کام غیر قانونی نہیں ہے۔"},
+  {"id":40,"instruction":antonymsInst,"urdu_sentence":"راستہ بالکل سیدھا ہے۔","prompt":"لفظ 'سیدھا' کو تبدیل کریں۔","answer":"راستہ ٹیڑھا نہیں ہے۔"},
+  {"id":41,"instruction":antonymsInst,"urdu_sentence":"وہ ایک عقلمند آدمی ہے۔","prompt":"لفظ 'عقلمند' کو تبدیل کریں۔","answer":"وہ بے وقوف آدمی نہیں ہے۔"},
+  {"id":42,"instruction":antonymsInst,"urdu_sentence":"یہ جگہ بہت پرسکون ہے۔","prompt":"لفظ 'پرسکون' کو تبدیل کریں۔","answer":"یہ جگہ پرشور نہیں ہے۔"},
+  {"id":43,"instruction":antonymsInst,"urdu_sentence":"اس کی صحت اچھی ہے۔","prompt":"لفظ 'اچھی' کو تبدیل کریں۔","answer":"اس کی صحت خراب نہیں ہے۔"},
+  {"id":44,"instruction":antonymsInst,"urdu_sentence":"یہ دھاگا بہت کچا ہے۔","prompt":"لفظ 'کچا' کو تبدیل کریں۔","answer":"یہ دھاگا پکا نہیں ہے۔"},
+  {"id":45,"instruction":antonymsInst,"urdu_sentence":"وہ ایک کامیاب تاجر ہے۔","prompt":"لفظ 'کامیاب' کو تبدیل کریں۔","answer":"وہ ناکام تاجر نہیں ہے۔"},
+  {"id":46,"instruction":antonymsInst,"urdu_sentence":"یہ بوتل بھری ہوئی ہے۔","prompt":"لفظ 'بھری' کو تبدیل کریں۔","answer":"یہ بوتل خالی نہیں ہے۔"},
+  {"id":47,"instruction":antonymsInst,"urdu_sentence":"وہ مجھ سے ناراض ہے۔","prompt":"لفظ 'ناراض' کو تبدیل کریں۔","answer":"وہ مجھ سے راضی نہیں ہے۔"},
+  {"id":48,"instruction":antonymsInst,"urdu_sentence":"اس نے بہت مفید مشورہ دیا۔","prompt":"لفظ 'مفید' کو تبدیل کریں۔","answer":"اس نے فضول مشورہ نہیں دیا۔"},
+  {"id":49,"instruction":antonymsInst,"urdu_sentence":"آسمان بالکل صاف ہے۔","prompt":"لفظ 'صاف' کو تبدیل کریں۔","answer":"آسمان غبار آلود نہیں ہے۔"},
+  {"id":50,"instruction":antonymsInst,"urdu_sentence":"وہ بہت محنتی طالب علم ہے۔","prompt":"لفظ 'محنتی' کو تبدیل کریں۔","answer":"وہ سست طالب علم نہیں ہے۔"}
+];
+
+// Synonyms set (from Synonyms.json)
+var synonymsInst = "Rewrite the sentence replacing the common word with the provided formal synonym while keeping the meaning exactly the same. Start with the words in the prompt.";
+var synonymsSet = [
+  {"id":1,"instruction":synonymsInst,"urdu_sentence":"اسلم ایک بہت مشہور کھلاڑی ہے۔","prompt":"اسلم ایک بہت...","answer":"اسلم ایک بہت نامور کھلاڑی ہے۔"},
+  {"id":2,"instruction":synonymsInst,"urdu_sentence":"مجھے آپ کی کامیابی پر بہت خوشی ہوئی۔","prompt":"مجھے آپ کی کامیابی پر...","answer":"مجھے آپ کی کامیابی پر بیحد مسرت ہوئی۔"},
+  {"id":3,"instruction":synonymsInst,"urdu_sentence":"آپ کے تعاون کا بہت شکریہ۔","prompt":"میں آپ کے...","answer":"میں آپ کے تعاون کا بیحد ممنون ہوں۔"},
+  {"id":4,"instruction":synonymsInst,"urdu_sentence":"شور کی وجہ سے بچہ ڈر گیا۔","prompt":"شور کے...","answer":"شور کے باعث بچہ ڈر گیا۔"},
+  {"id":5,"instruction":synonymsInst,"urdu_sentence":"پہاڑ کی چوٹی بہت اونچی ہے۔","prompt":"پہاڑ کی چوٹی...","answer":"پہاڑ کی چوٹی بہت بلند ہے۔"},
+  {"id":6,"instruction":synonymsInst,"urdu_sentence":"ہمیں اپنے ملک سے پیار ہے۔","prompt":"ہمیں اپنے ملک سے...","answer":"ہمیں اپنے ملک سے محبت ہے۔"},
+  {"id":7,"instruction":synonymsInst,"urdu_sentence":"وہ اپنی غلطی ماننے کو تیار نہیں ہے۔","prompt":"وہ اپنی غلطی...","answer":"وہ اپنی غلطی تسلیم کرنے کو تیار نہیں ہے۔"},
+  {"id":8,"instruction":synonymsInst,"urdu_sentence":"اسکول کے پاس ایک بڑا باغ ہے۔","prompt":"اسکول کے...","answer":"اسکول کے قریب ایک بڑا باغ ہے۔"},
+  {"id":9,"instruction":synonymsInst,"urdu_sentence":"سورج نکلتے ہی اندھیرا ختم ہو گیا۔","prompt":"سورج نکلتے ہی ہر طرف...","answer":"سورج نکلتے ہی ہر طرف اجالا ہو گیا۔"},
+  {"id":10,"instruction":synonymsInst,"urdu_sentence":"آپ کا گھر بہت خوبصورت ہے۔","prompt":"آپ کا گھر...","answer":"آپ کا گھر بیحد حسین ہے۔"},
+  {"id":11,"instruction":synonymsInst,"urdu_sentence":"استاد نے مجھے نصیحت کی۔","prompt":"استاد نے مجھے...","answer":"استاد نے مجھے تلقین کی۔"},
+  {"id":12,"instruction":synonymsInst,"urdu_sentence":"اسے پیاس کی بہت طلب ہے۔","prompt":"اسے پیاس کی...","answer":"اسے پیاس کی بہت شدت ہے۔"},
+  {"id":13,"instruction":synonymsInst,"urdu_sentence":"کمرہ بالکل صاف ہے۔","prompt":"کمرہ بالکل...","answer":"کمرہ بالکل اجلا اور شفاف ہے۔"},
+  {"id":14,"instruction":synonymsInst,"urdu_sentence":"وہ ہمیشہ سچ بولتا ہے۔","prompt":"وہ ہمیشہ...","answer":"وہ ہمیشہ صداقت سے کام لیتا ہے۔"},
+  {"id":15,"instruction":synonymsInst,"urdu_sentence":"ہمیں غریبوں کی مدد کرنی چاہیے۔","prompt":"ہمیں غریبوں کی...","answer":"ہمیں غریبوں کی اعانت کرنی چاہیے۔"},
+  {"id":16,"instruction":synonymsInst,"urdu_sentence":"یہ راستہ بہت چوڑا ہے۔","prompt":"یہ راستہ...","answer":"یہ راستہ بیحد کشادہ ہے۔"},
+  {"id":17,"instruction":synonymsInst,"urdu_sentence":"اسے اپنی کامیابی پر بہت ناز ہے۔","prompt":"اسے اپنی کامیابی پر...","answer":"اسے اپنی کامیابی پر فخر ہے۔"},
+  {"id":18,"instruction":synonymsInst,"urdu_sentence":"وہ میرا پرانا دشمن ہے۔","prompt":"وہ میرا...","answer":"وہ میرا دیرینہ دشمن ہے۔"},
+  {"id":19,"instruction":synonymsInst,"urdu_sentence":"یہ بہت مشکل کام ہے۔","prompt":"یہ بہت...","answer":"یہ بیحد دشوار کام ہے۔"},
+  {"id":20,"instruction":synonymsInst,"urdu_sentence":"وہ ایک عقلمند انسان ہے۔","prompt":"وہ ایک...","answer":"وہ ایک دانا انسان ہے۔"},
+  {"id":21,"instruction":synonymsInst,"urdu_sentence":"بچے نے رونا شروع کر دیا۔","prompt":"بچے نے...","answer":"بچے نے گریہ شروع کر دیا۔"},
+  {"id":22,"instruction":synonymsInst,"urdu_sentence":"میرا ارادہ پکا ہے۔","prompt":"میرا ارادہ...","answer":"میرا ارادہ مصمم ہے۔"},
+  {"id":23,"instruction":synonymsInst,"urdu_sentence":"وہ ایک بہادر سپاہی ہے۔","prompt":"وہ ایک...","answer":"وہ ایک جری سپاہی ہے۔"},
+  {"id":24,"instruction":synonymsInst,"urdu_sentence":"اسے بہت غصہ آیا۔","prompt":"وہ...","answer":"وہ طیش میں آگیا۔"},
+  {"id":25,"instruction":synonymsInst,"urdu_sentence":"یہ بہت پرانی کہانی ہے۔","prompt":"یہ بیحد...","answer":"یہ بیحد قدیم کہانی ہے۔"},
+  {"id":26,"instruction":synonymsInst,"urdu_sentence":"راستہ صاف ہے۔","prompt":"راستہ بالکل...","answer":"راستہ بالکل واضح ہے۔"},
+  {"id":27,"instruction":synonymsInst,"urdu_sentence":"یہ پھول بہت مہک رہا ہے۔","prompt":"اس پھول کی...","answer":"اس پھول کی خوشبو ہر طرف پھیلی ہے۔"},
+  {"id":28,"instruction":synonymsInst,"urdu_sentence":"وہ بہت لالچی آدمی ہے۔","prompt":"وہ ایک...","answer":"وہ ایک حریص آدمی ہے۔"},
+  {"id":29,"instruction":synonymsInst,"urdu_sentence":"ہمیں وقت کا انتظار کرنا چاہیے۔","prompt":"ہمیں...","answer":"ہمیں صبر سے وقت کا انتظار کرنا چاہیے۔"},
+  {"id":30,"instruction":synonymsInst,"urdu_sentence":"یہ جگہ بہت اچھی ہے۔","prompt":"یہ...","answer":"یہ بہترین جگہ ہے۔"},
+  {"id":31,"instruction":synonymsInst,"urdu_sentence":"اسے اپنی غلطی کا دکھ ہے۔","prompt":"اسے اپنی غلطی پر...","answer":"اسے اپنی غلطی پر افسوس ہے۔"},
+  {"id":32,"instruction":synonymsInst,"urdu_sentence":"کمرے میں روشنی کم ہے۔","prompt":"کمرے میں روشنی...","answer":"کمرے میں روشنی دھندلی ہے۔"},
+  {"id":33,"instruction":synonymsInst,"urdu_sentence":"وہ بہت محنتی ہے۔","prompt":"وہ ایک...","answer":"وہ ایک جفاکش انسان ہے۔"},
+  {"id":34,"instruction":synonymsInst,"urdu_sentence":"مجھے آپ کی بات سمجھ آگئی۔","prompt":"مجھے آپ کی بات کا...","answer":"مجھے آپ کی بات کا ادراک ہو گیا۔"},
+  {"id":35,"instruction":synonymsInst,"urdu_sentence":"یہ بہت آسان سوال ہے۔","prompt":"یہ بیحد...","answer":"یہ بیحد سہل سوال ہے۔"},
+  {"id":36,"instruction":synonymsInst,"urdu_sentence":"آسمان پر بادل چھائے ہیں۔","prompt":"آسمان پر...","answer":"آسمان پر ابر چھایا ہوا ہے۔"},
+  {"id":37,"instruction":synonymsInst,"urdu_sentence":"وہ بہت امیر ہے۔","prompt":"وہ بیحد...","answer":"وہ بیحد دولت مند ہے۔"},
+  {"id":38,"instruction":synonymsInst,"urdu_sentence":"یہ کام بہت اچھا ہوا۔","prompt":"یہ کام...","answer":"یہ کام بہت عمدہ ہوا۔"},
+  {"id":39,"instruction":synonymsInst,"urdu_sentence":"مجھے اس پر پورا بھروسہ ہے۔","prompt":"مجھے اس پر...","answer":"مجھے اس پر پورا اعتماد ہے۔"},
+  {"id":40,"instruction":synonymsInst,"urdu_sentence":"وہ بہت خاموش رہتا ہے۔","prompt":"وہ بہت...","answer":"وہ بہت کم گو انسان ہے۔"},
+  {"id":41,"instruction":synonymsInst,"urdu_sentence":"بچوں نے شور مچایا۔","prompt":"بچوں نے...","answer":"بچوں نے غل مچایا۔"},
+  {"id":42,"instruction":synonymsInst,"urdu_sentence":"یہ راستہ سیدھا ہے۔","prompt":"یہ راستہ...","answer":"یہ راستہ مستقیم ہے۔"},
+  {"id":43,"instruction":synonymsInst,"urdu_sentence":"وہ بہت طاقتور ہے۔","prompt":"وہ بیحد...","answer":"وہ بیحد قوی ہے۔"},
+  {"id":44,"instruction":synonymsInst,"urdu_sentence":"ہمیں اللہ کا شکر کرنا چاہیے۔","prompt":"ہمیں اللہ کا...","answer":"ہمیں اللہ کا سپاس گزار ہونا چاہیے۔"},
+  {"id":45,"instruction":synonymsInst,"urdu_sentence":"یہ بہت بڑا جرم ہے۔","prompt":"یہ بیحد...","answer":"یہ بیحد سنگین جرم ہے۔"},
+  {"id":46,"instruction":synonymsInst,"urdu_sentence":"اسے اپنی کامیابی کی امید ہے۔","prompt":"اسے اپنی کامیابی کی...","answer":"اسے اپنی کامیابی کی توقع ہے۔"},
+  {"id":47,"instruction":synonymsInst,"urdu_sentence":"وہ بہت سست ہے۔","prompt":"وہ بہت...","answer":"وہ بہت کاہل ہے۔"},
+  {"id":48,"instruction":synonymsInst,"urdu_sentence":"یہ کھانا بہت مزیدار ہے۔","prompt":"یہ کھانا بیحد...","answer":"یہ کھانا بیحد لذیذ ہے۔"},
+  {"id":49,"instruction":synonymsInst,"urdu_sentence":"اس کا چہرہ چمک رہا ہے۔","prompt":"اس کا چہرہ...","answer":"اس کا چہرہ روشن ہے۔"},
+  {"id":50,"instruction":synonymsInst,"urdu_sentence":"وہ بہت عقلمند بچہ ہے۔","prompt":"وہ بیحد...","answer":"وہ بیحد ذہین بچہ ہے۔"}
+];
+
+// Noun to Adjective set (from NountoAdjective.json)
+var nountoadjectiveInst = "Transform the sentence by changing the form of the key word as prompted. Start with the words in the prompt.";
+var nounToAdjectiveSet = [
+  {"id":1,"instruction":nountoadjectiveInst,"urdu_sentence":"وہ بہت محنت کرتا ہے۔","prompt":"وہ ایک بہت...","answer":"وہ ایک بہت محنتی انسان ہے۔","possible_variations":["وہ ایک بہت محنتی طالب علم ہے۔"]},
+  {"id":2,"instruction":nountoadjectiveInst,"urdu_sentence":"اسلم سچ بولتا ہے۔","prompt":"اسلم کی گفتگو...","answer":"اسلم کی گفتگو سچائی پر مبنی ہوتی ہے۔","possible_variations":["اسلم کی گفتگو میں سچائی ہوتی ہے۔"]},
+  {"id":3,"instruction":nountoadjectiveInst,"urdu_sentence":"یہ عمارت بہت پرانی ہے۔","prompt":"اس عمارت سے...","answer":"اس عمارت سے قدامت ٹپکتی ہے۔","possible_variations":["اس عمارت سے قدامت کا اظہار ہوتا ہے۔"]},
+  {"id":4,"instruction":nountoadjectiveInst,"urdu_sentence":"احمد بہت بہادر ہے۔","prompt":"احمد نے میدانِ جنگ میں...","answer":"احمد نے میدانِ جنگ میں بہت بہادری دکھائی۔","possible_variations":["احمد نے میدانِ جنگ میں بہادری کا مظاہرہ کیا۔"]},
+  {"id":5,"instruction":nountoadjectiveInst,"urdu_sentence":"اس نے میری بہت مدد کی۔","prompt":"وہ میرے لیے...","answer":"وہ میرے لیے بہت مددگار ثابت ہوا۔","possible_variations":["وہ میرے لیے ایک اچھا مددگار ثابت ہوا۔"]},
+  {"id":6,"instruction":nountoadjectiveInst,"urdu_sentence":"بچہ بہت ذہین ہے۔","prompt":"بچے کی...","answer":"بچے کی ذہانت سب کو متاثر کرتی ہے۔","possible_variations":["بچے کی ذہانت بہت زیادہ ہے۔"]},
+  {"id":7,"instruction":nountoadjectiveInst,"urdu_sentence":"وہ بہت غصے میں تھا۔","prompt":"وہ ایک...","answer":"وہ ایک غصیلہ انسان ہے۔","possible_variations":["وہ ایک غصیلہ شخص ہے۔"]},
+  {"id":8,"instruction":nountoadjectiveInst,"urdu_sentence":"پھول بہت مہک رہا ہے۔","prompt":"یہ ایک بہت...","answer":"یہ ایک بہت خوشبودار پھول ہے۔","possible_variations":["یہ ایک بیحد خوشبودار پھول ہے۔"]},
+  {"id":9,"instruction":nountoadjectiveInst,"urdu_sentence":"اس نے مجھے مشورہ دیا۔","prompt":"اس نے اس معاملے میں...","answer":"اس نے اس معاملے میں مشاورتی کردار ادا کیا۔","possible_variations":["اس نے اس معاملے میں مشاورتی خدمات انجام دیں۔"]},
+  {"id":10,"instruction":nountoadjectiveInst,"urdu_sentence":"وہ بہت اچھے اخلاق والا ہے۔","prompt":"وہ ایک بہت...","answer":"وہ ایک بہت خوش اخلاق انسان ہے۔","possible_variations":["وہ ایک بہت خوش اخلاق شخص ہے۔"]},
+  {"id":11,"instruction":nountoadjectiveInst,"urdu_sentence":"بارش ہو رہی ہے۔","prompt":"آج کل...","answer":"آج کل بارانی موسم ہے۔","possible_variations":["آج کل موسم بارانی ہے۔"]},
+  {"id":12,"instruction":nountoadjectiveInst,"urdu_sentence":"وہ بہت زیادہ ڈرتا ہے۔","prompt":"وہ ایک...","answer":"وہ ایک ڈرپوک انسان ہے۔","possible_variations":["وہ ایک ڈرپوک لڑکا ہے۔"]},
+  {"id":13,"instruction":nountoadjectiveInst,"urdu_sentence":"اس میں بہت انسانیت ہے۔","prompt":"اس کا سلوک...","answer":"اس کا سلوک بہت انسانی ہے۔","possible_variations":["اس کا سلوک انسانی ہمدردی پر مبنی ہے۔"]},
+  {"id":14,"instruction":nountoadjectiveInst,"urdu_sentence":"وہ بہت ہنستا ہے۔","prompt":"وہ ایک...","answer":"وہ ایک ہنس مکھ انسان ہے۔","possible_variations":["وہ ایک ہنس مکھ شخص ہے۔"]},
+  {"id":15,"instruction":nountoadjectiveInst,"urdu_sentence":"یہ لوہا بہت سخت ہے۔","prompt":"اس لوہے کی...","answer":"اس لوہے کی سختی بہت زیادہ ہے۔","possible_variations":["اس لوہے کی سختی بیحد زیادہ ہے۔"]},
+  {"id":16,"instruction":nountoadjectiveInst,"urdu_sentence":"وہ بہت پیار کرتا ہے۔","prompt":"وہ ایک بہت...","answer":"وہ ایک بہت پیارا بچہ ہے۔","possible_variations":["وہ ایک بہت پیارا لڑکا ہے۔"]},
+  {"id":17,"instruction":nountoadjectiveInst,"urdu_sentence":"اسے بہت پیاس لگی ہے۔","prompt":"وہ مسافر...","answer":"وہ مسافر بہت پیاسا ہے۔","possible_variations":["وہ مسافر بیحد پیاسا ہے۔"]},
+  {"id":18,"instruction":nountoadjectiveInst,"urdu_sentence":"وہ سستی کر رہا ہے۔","prompt":"وہ ایک...","answer":"وہ ایک سست انسان ہے۔","possible_variations":["وہ ایک سست لڑکا ہے۔"]},
+  {"id":19,"instruction":nountoadjectiveInst,"urdu_sentence":"یہ کپڑا بہت چمکتا ہے۔","prompt":"یہ بہت...","answer":"یہ بہت چمکدار کپڑا ہے۔","possible_variations":["یہ بیحد چمکدار کپڑا ہے۔"]},
+  {"id":20,"instruction":nountoadjectiveInst,"urdu_sentence":"وہ بہت دیانتدار ہے۔","prompt":"اس نے تمام کام...","answer":"اس نے تمام کام بڑی دیانتداری سے کیے۔","possible_variations":["اس نے تمام کام دیانتداری سے مکمل کیے۔"]},
+  {"id":21,"instruction":nountoadjectiveInst,"urdu_sentence":"اس نے بہت خوبصورتی سے لکھا۔","prompt":"اس کی تحریر...","answer":"اس کی تحریر بہت خوبصورت ہے۔","possible_variations":["اس کی تحریر بیحد خوبصورت ہے۔"]},
+  {"id":22,"instruction":nountoadjectiveInst,"urdu_sentence":"وہ بہت مغرور ہے۔","prompt":"اس کے لہجے میں...","answer":"اس کے لہجے میں بہت غرور ہے۔","possible_variations":["اس کے لہجے میں بیحد غرور پایا جاتا ہے۔"]},
+  {"id":23,"instruction":nountoadjectiveInst,"urdu_sentence":"وہ ہمیشہ سچ بولتا ہے۔","prompt":"اس کی فطرت میں...","answer":"اس کی فطرت میں صداقت ہے۔","possible_variations":["اس کی فطرت میں سچائی ہے۔"]},
+  {"id":24,"instruction":nountoadjectiveInst,"urdu_sentence":"یہ کھانا بہت لذیذ ہے۔","prompt":"اس کھانے کی...","answer":"اس کھانے کی لذت بہت منفرد ہے۔","possible_variations":["اس کھانے کی لذت بیحد زیادہ ہے۔"]},
+  {"id":25,"instruction":nountoadjectiveInst,"urdu_sentence":"وہ بہت خطرناک راستہ ہے۔","prompt":"اس راستے پر سفر کرنا...","answer":"اس راستے پر سفر کرنا خطرہ ہے۔","possible_variations":["اس راستے پر سفر کرنا ایک بڑا خطرہ ہے۔"]},
+  {"id":26,"instruction":nountoadjectiveInst,"urdu_sentence":"وہ بہت شرماتا ہے۔","prompt":"وہ ایک بہت...","answer":"وہ ایک بہت شرمیلا بچہ ہے۔","possible_variations":["وہ ایک بہت شرمیلا لڑکا ہے۔"]},
+  {"id":27,"instruction":nountoadjectiveInst,"urdu_sentence":"یہ بہت بڑا نقصان ہے۔","prompt":"یہ عمل صحت کے لیے...","answer":"یہ عمل صحت کے لیے نقصان دہ ہے۔","possible_variations":["یہ عمل صحت کے لیے بیحد نقصان دہ ہے۔"]},
+  {"id":28,"instruction":nountoadjectiveInst,"urdu_sentence":"وہ بہت صبر کرتا ہے۔","prompt":"وہ ایک...","answer":"وہ ایک صابر انسان ہے۔","possible_variations":["وہ ایک صابر شخص ہے۔"]},
+  {"id":29,"instruction":nountoadjectiveInst,"urdu_sentence":"وہ بہت علم رکھتا ہے۔","prompt":"وہ ایک...","answer":"وہ ایک عالم شخص ہے۔","possible_variations":["وہ ایک عالم فاضل انسان ہے۔"]},
+  {"id":30,"instruction":nountoadjectiveInst,"urdu_sentence":"یہ بہت قیمتی ہیرا ہے۔","prompt":"اس ہیرے کی...","answer":"اس ہیرے کی قیمت بہت زیادہ ہے۔","possible_variations":["اس ہیرے کی قیمت بیحد زیادہ ہے۔"]},
+  {"id":31,"instruction":nountoadjectiveInst,"urdu_sentence":"وہ روز ورزش کرتا ہے۔","prompt":"وہ ایک...","answer":"وہ ایک ورزشی جسم کا مالک ہے۔","possible_variations":["وہ ایک ورزشی انسان ہے۔"]},
+  {"id":32,"instruction":nountoadjectiveInst,"urdu_sentence":"اس میں بہت شرافت ہے۔","prompt":"وہ ایک...","answer":"وہ ایک شریف انسان ہے۔","possible_variations":["وہ ایک شریف النفس شخص ہے۔"]},
+  {"id":33,"instruction":nountoadjectiveInst,"urdu_sentence":"یہ پانی بہت ٹھنڈا ہے۔","prompt":"اس پانی کی...","answer":"اس پانی کی ٹھنڈک بہت زیادہ ہے۔","possible_variations":["اس پانی کی ٹھنڈک بیحد زیادہ ہے۔"]},
+  {"id":34,"instruction":nountoadjectiveInst,"urdu_sentence":"وہ بہت زیادہ ہنستا ہے۔","prompt":"اس کی ہنسی...","answer":"اس کی ہنسی بہت دلکش ہے۔","possible_variations":["اس کی ہنسی میں سچائی ہے۔"]},
+  {"id":35,"instruction":nountoadjectiveInst,"urdu_sentence":"وہ بہت عقل والا ہے۔","prompt":"وہ ایک...","answer":"وہ ایک عقلمند آدمی ہے۔","possible_variations":["وہ ایک عقلمند انسان ہے۔"]},
+  {"id":36,"instruction":nountoadjectiveInst,"urdu_sentence":"یہ دیوار بہت اونچی ہے۔","prompt":"اس دیوار کی...","answer":"اس دیوار کی اونچائی بہت زیادہ ہے۔","possible_variations":["اس دیوار کی اونچائی بیحد زیادہ ہے۔"]},
+  {"id":37,"instruction":nountoadjectiveInst,"urdu_sentence":"وہ بہت زیادہ سفر کرتا ہے۔","prompt":"وہ ایک...","answer":"وہ ایک تجربہ کار مسافر ہے۔","possible_variations":["وہ ایک مستقل مسافر ہے۔"]},
+  {"id":38,"instruction":nountoadjectiveInst,"urdu_sentence":"وہ بہت نیک ہے۔","prompt":"اس کی نیکی کے...","answer":"اس کی نیکی کے قصے مشہور ہیں۔","possible_variations":["اس کی نیکی کے چرچے عام ہیں۔"]},
+  {"id":39,"instruction":nountoadjectiveInst,"urdu_sentence":"یہ چاقو بہت تیز ہے۔","prompt":"اس چاقو کی...","answer":"اس چاقو کی تیزی بہت زیادہ ہے۔","possible_variations":["اس چاقو کی تیزی بیحد زیادہ ہے۔"]},
+  {"id":40,"instruction":nountoadjectiveInst,"urdu_sentence":"وہ بہت غریب ہے۔","prompt":"وہ...","answer":"وہ غربت کی زندگی گزار رہا ہے۔","possible_variations":["وہ غربت میں مبتلا ہے۔"]},
+  {"id":41,"instruction":nountoadjectiveInst,"urdu_sentence":"بچے نے بہت شرارت کی۔","prompt":"وہ ایک بہت...","answer":"وہ ایک بہت شرارتی بچہ ہے۔","possible_variations":["وہ ایک بہت شرارتی لڑکا ہے۔"]},
+  {"id":42,"instruction":nountoadjectiveInst,"urdu_sentence":"اسے بہت زیادہ بھوک لگی ہے۔","prompt":"وہ بھوکا...","answer":"وہ بھوکا مسافر ہے۔","possible_variations":["وہ بھوکا شخص ہے۔"]},
+  {"id":43,"instruction":nountoadjectiveInst,"urdu_sentence":"وہ بہت زیادہ بولتا ہے۔","prompt":"وہ ایک بہت...","answer":"وہ ایک بہت باتونی لڑکا ہے۔","possible_variations":["وہ ایک بہت باتونی انسان ہے۔"]},
+  {"id":44,"instruction":nountoadjectiveInst,"urdu_sentence":"یہ بہت گہرا دریا ہے۔","prompt":"اس دریا کی...","answer":"اس دریا کی گہرائی بہت زیادہ ہے۔","possible_variations":["اس دریا کی گہرائی بیحد زیادہ ہے۔"]},
+  {"id":45,"instruction":nountoadjectiveInst,"urdu_sentence":"وہ بہت ہمت والا ہے۔","prompt":"وہ ایک...","answer":"وہ ایک ہمت والا سپاہی ہے۔","possible_variations":["وہ ایک باہمت انسان ہے۔"]},
+  {"id":46,"instruction":nountoadjectiveInst,"urdu_sentence":"اس نے بہت اچھی اداکاری کی۔","prompt":"وہ ایک بہت...","answer":"وہ ایک بہت عمدہ اداکار ہے۔","possible_variations":["وہ ایک ماہر اداکار ہے۔"]},
+  {"id":47,"instruction":nountoadjectiveInst,"urdu_sentence":"اس کا چہرہ روشن ہے۔","prompt":"اس کے چہرے کی...","answer":"اس کے چہرے کی روشنی واضح ہے۔","possible_variations":["اس کے چہرے کی روشنی نمایاں ہے۔"]},
+  {"id":48,"instruction":nountoadjectiveInst,"urdu_sentence":"وہ بہت سخی ہے۔","prompt":"اس کی سخاوت کے...","answer":"اس کی سخاوت کے چرچے عام ہیں۔","possible_variations":["اس کی سخاوت کی باتیں ہر جگہ ہوتی ہیں۔"]},
+  {"id":49,"instruction":nountoadjectiveInst,"urdu_sentence":"یہ بہت مفید مشورہ ہے۔","prompt":"اس مشورے سے...","answer":"اس مشورے سے فائدہ ہوگا۔","possible_variations":["اس مشورے سے بہت فائدہ ہوگا۔"]},
+  {"id":50,"instruction":nountoadjectiveInst,"urdu_sentence":"وہ ہمیشہ سچ بولتا ہے۔","prompt":"اس کی زبان سے...","answer":"اس کی زبان سے ہمیشہ سچ نکلتا ہے۔","possible_variations":["اس کی زبان سے سچائی ظاہر ہوتی ہے۔"]}
+];
+
+// Singular to Plural set (from SingularPlural.json)
+var singularPluralInst = "Transform the sentence from Singular to Plural (or vice versa) as prompted, ensuring the whole sentence remains grammatically correct.";
+var singularPluralSet = [
+  {"id":1,"instruction":singularPluralInst,"urdu_sentence":"لڑکا میدان میں فٹ بال کھیل رہا ہے۔","prompt":"لفظ 'لڑکا' کی جمع استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"لڑکے میدان میں فٹ بال کھیل رہے ہیں۔","possible_variations":["لڑکے میدان کے اندر فٹ بال کھیل رہے ہیں۔"]},
+  {"id":2,"instruction":singularPluralInst,"urdu_sentence":"اعلیٰ افسر نے ماتحت کو حکم دیا۔","prompt":"لفظ 'افسر' اور 'ماتحت' کی جمع استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"اعلیٰ افسروں نے ماتحتوں کو حکم دیے۔","possible_variations":["اعلیٰ افسران نے ماتحتوں کو احکامات دیے۔"]},
+  {"id":3,"instruction":singularPluralInst,"urdu_sentence":"پرندہ درخت کی ٹہنی پر بیٹھا ہے۔","prompt":"لفظ 'پرندہ' اور 'ٹہنی' کی جمع استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"پرندے درخت کی ٹہنیوں پر بیٹھے ہیں۔","possible_variations":["پرندے درخت کی ٹہنی پر بیٹھے ہیں۔"]},
+  {"id":4,"instruction":singularPluralInst,"urdu_sentence":"اس طالب علم نے اپنا ہوم ورک مکمل کر لیا۔","prompt":"لفظ 'طالب علم' کی جمع استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"ان طلبہ نے اپنے ہوم ورک مکمل کر لیے۔","possible_variations":["ان طالب علموں نے اپنا ہوم ورک مکمل کر لیا۔"]},
+  {"id":5,"instruction":singularPluralInst,"urdu_sentence":"باغ میں سرخ پھول کھلا ہوا ہے۔","prompt":"لفظ 'پھول' کی جمع استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"باغ میں سرخ پھول کھلے ہوئے ہیں۔","possible_variations":["باغ کے اندر سرخ پھول کھلے ہوئے ہیں۔"]},
+  {"id":6,"instruction":singularPluralInst,"urdu_sentence":"میری آنکھ میں درد ہو رہا ہے۔","prompt":"لفظ 'آنکھ' کی جمع استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"میری آنکھوں میں درد ہو رہا ہے۔","possible_variations":["میری دونوں آنکھوں میں درد ہو رہا ہے۔"]},
+  {"id":7,"instruction":singularPluralInst,"urdu_sentence":"سائنسدان نئی ایجاد میں مصروف ہے۔","prompt":"لفظ 'سائنسدان' اور 'ایجاد' کی جمع استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"سائنسدان نئی ایجادات میں مصروف ہیں۔","possible_variations":["تمام سائنسدان نئی ایجادات میں مصروف ہیں۔"]},
+  {"id":8,"instruction":singularPluralInst,"urdu_sentence":"دیوار پر لگی تصویر بہت خوبصورت ہے۔","prompt":"لفظ 'تصویر' کی جمع استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"دیوار پر لگی تصاویر بہت خوبصورت ہیں۔","possible_variations":["دیوار پر لگی ہوئی تصاویر بہت خوبصورت ہیں۔"]},
+  {"id":9,"instruction":singularPluralInst,"urdu_sentence":"استاد نے شاگرد کو سبق پڑھایا۔","prompt":"لفظ 'استاد' اور 'شاگرد' کی جمع استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"اساتذہ نے شاگردوں کو سبق پڑھائے۔","possible_variations":["اساتذہ نے شاگردوں کو اسباق پڑھائے۔"]},
+  {"id":10,"instruction":singularPluralInst,"urdu_sentence":"درزی نے میرا قمیض سی دیا ہے۔","prompt":"لفظ 'قمیض' کی جمع استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"درزی نے میری قمیضیں سی دی ہیں۔","possible_variations":["درزی نے میری سب قمیضیں سی دی ہیں۔"]},
+  {"id":11,"instruction":singularPluralInst,"urdu_sentence":"مسافر بس کا انتظار کر رہا تھا۔","prompt":"لفظ 'مسافر' کی جمع استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"مسافر بس کا انتظار کر رہے تھے۔","possible_variations":["کئی مسافر بس کا انتظار کر رہے تھے۔"]},
+  {"id":12,"instruction":singularPluralInst,"urdu_sentence":"بچے نے کھلونے سے کھیلنا شروع کیا۔","prompt":"لفظ 'بچہ' اور 'کھلونا' کی جمع استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"بچوں نے کھلونوں سے کھیلنا شروع کیا۔","possible_variations":["کئی بچوں نے کھلونوں سے کھیلنا شروع کیا۔"]},
+  {"id":13,"instruction":singularPluralInst,"urdu_sentence":"یہ کتاب میز پر رکھی ہے۔","prompt":"لفظ 'کتاب' کی جمع استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"یہ کتابیں میز پر رکھی ہیں۔","possible_variations":["یہ کتابیں میز کے اوپر رکھی ہوئی ہیں۔"]},
+  {"id":14,"instruction":singularPluralInst,"urdu_sentence":"شہری کو اپنے حقوق کا علم ہونا چاہیے۔","prompt":"لفظ 'شہری' کی جمع استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"شہریوں کو اپنے حقوق کا علم ہونا چاہیے۔","possible_variations":["تمام شہریوں کو اپنے حقوق کا علم ہونا چاہیے۔"]},
+  {"id":15,"instruction":singularPluralInst,"urdu_sentence":"مالی نے پودے کو پانی دیا ہے۔","prompt":"لفظ 'پودا' کی جمع استعمال کرتے ہوئے جملہ دوبارہ لکھیں گے۔","answer":"مالی نے پودوں کو پانی دیا ہے۔","possible_variations":["مالی نے سب پودوں کو پانی دیا ہے۔"]},
+  {"id":16,"instruction":singularPluralInst,"urdu_sentence":"نیک آدمی ہمیشہ سچ بولتا ہے۔","prompt":"لفظ 'آدمی' کی جمع استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"نیک آدمی ہمیشہ سچ بولتے ہیں۔","possible_variations":["نیک انسان ہمیشہ سچ بولتے ہیں۔"]},
+  {"id":17,"instruction":singularPluralInst,"urdu_sentence":"گاڑی سڑک پر تیزی سے دوڑ رہی ہے۔","prompt":"لفظ 'گاڑی' کی جمع استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"گاڑیاں سڑک پر تیزی سے دوڑ رہی ہیں۔","possible_variations":["گاڑیاں سڑک پر تیزی سے چل رہی ہیں۔"]},
+  {"id":18,"instruction":singularPluralInst,"urdu_sentence":"اس نے مجھے ایک خط لکھا۔","prompt":"لفظ 'خط' کی جمع استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"اس نے مجھے کئی خطوط لکھے۔","possible_variations":["اس نے مجھے خطوط لکھے۔"]},
+  {"id":19,"instruction":singularPluralInst,"urdu_sentence":"عمارت کا ستون بہت مضبوط ہے۔","prompt":"لفظ 'ستون' کی جمع استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"عمارت کے ستون بہت مضبوط ہیں۔","possible_variations":["اس عمارت کے ستون بہت مضبوط ہیں۔"]},
+  {"id":20,"instruction":singularPluralInst,"urdu_sentence":"کھلاڑی نے گراؤنڈ میں پریکٹس کی۔","prompt":"لفظ 'کھلاڑی' کی جمع استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"کھلاڑیوں نے گراؤنڈ میں پریکٹس کی۔","possible_variations":["تمام کھلاڑیوں نے گراؤنڈ میں پریکٹس کی۔"]},
+  {"id":21,"instruction":singularPluralInst,"urdu_sentence":"نئی پالیسی سے عوام کو فائدہ ہوگا۔","prompt":"لفظ 'پالیسی' کی جمع استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"نئی پالیسیوں سے عوام کو فائدہ ہوگا۔","possible_variations":["ان نئی پالیسیوں سے عوام کو فائدہ ہوگا۔"]},
+  {"id":22,"instruction":singularPluralInst,"urdu_sentence":"اس دریا کی لہر بہت بلند ہے۔","prompt":"لفظ 'لہر' کی جمع استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"اس دریا کی لہریں بہت بلند ہیں۔","possible_variations":["اس دریا کی موجیں بہت بلند ہیں۔"]},
+  {"id":23,"instruction":singularPluralInst,"urdu_sentence":"مزدور نے اپنا بوجھ اٹھایا۔","prompt":"لفظ 'مزدور' اور 'بوجھ' کی جمع استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"مزدوروں نے اپنے بوجھ اٹھائے۔","possible_variations":["مزدوروں نے اپنا بوجھ اٹھایا۔"]},
+  {"id":24,"instruction":singularPluralInst,"urdu_sentence":"یہ راستہ بہت کٹھن ہے۔","prompt":"لفظ 'راستہ' کی جمع استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"یہ راستے بہت کٹھن ہیں۔","possible_variations":["یہ تمام راستے بہت کٹھن ہیں۔"]},
+  {"id":25,"instruction":singularPluralInst,"urdu_sentence":"بچی نے گڑیا کے لیے لباس تیار کیا۔","prompt":"لفظ 'بچی' اور 'گڑیا' کی جمع استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"بچیوں نے گڑیوں کے لیے لباس تیار کیے۔","possible_variations":["بچیوں نے گڑیوں کے لیے نئے لباس تیار کیے۔"]},
+  {"id":26,"instruction":singularPluralInst,"urdu_sentence":"ڈاکٹر نے مریض کا معائنہ کیا۔","prompt":"لفظ 'مریض' کی جمع استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"ڈاکٹر نے مریضوں کا معائنہ کیا۔","possible_variations":["ڈاکٹروں نے مریضوں کا معائنہ کیا۔"]},
+  {"id":27,"instruction":singularPluralInst,"urdu_sentence":"پرانا مکان گر گیا ہے۔","prompt":"لفظ 'مکان' کی جمع استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"پرانے مکانات گر گئے ہیں۔","possible_variations":["پرانے مکانات گر چکے ہیں۔"]},
+  {"id":28,"instruction":singularPluralInst,"urdu_sentence":"شعر کا پہلا مصرع بہت عمدہ ہے۔","prompt":"لفظ 'مصرع' کی جمع استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"شعر کے مصرعے بہت عمدہ ہیں۔","possible_variations":["اشعار کے مصرعے بہت عمدہ ہیں۔"]},
+  {"id":29,"instruction":singularPluralInst,"urdu_sentence":"لڑکی نے گیت گایا۔","prompt":"لفظ 'لڑکی' اور 'گیت' کی جمع استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"لڑکیوں نے گیت گائے۔","possible_variations":["لڑکیوں نے نغمے گائے۔"]},
+  {"id":30,"instruction":singularPluralInst,"urdu_sentence":"وہ اپنی غلطی پر شرمندہ ہے۔","prompt":"لفظ 'وہ' (فاعل) اور 'غلطی' کی جمع استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"وہ اپنی غلطیوں پر شرمندہ ہیں۔","possible_variations":["وہ سب اپنی غلطیوں پر شرمندہ ہیں۔"]},
+  {"id":31,"instruction":singularPluralInst,"urdu_sentence":"بجلی کا کھمبا گر گیا ہے۔","prompt":"لفظ 'کھمبا' کی جمع استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"بجلی کے کھمبے گر گئے ہیں۔","possible_variations":["بجلی کے کھمبے زمین پر گر گئے ہیں۔"]},
+  {"id":32,"instruction":singularPluralInst,"urdu_sentence":"پولیس نے چور کو پکڑ لیا۔","prompt":"لفظ 'چور' کی جمع استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"پولیس نے چوروں کو پکڑ لیا۔","possible_variations":["پولیس والوں نے چوروں کو پکڑ لیا۔"]},
+  {"id":33,"instruction":singularPluralInst,"urdu_sentence":"کمرے کا دروازہ کھلا ہے۔","prompt":"لفظ 'دروازہ' کی جمع استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"کمرے کے دروازے کھلے ہیں۔","possible_variations":["کمروں کے دروازے کھلے ہوئے ہیں۔"]},
+  {"id":34,"instruction":singularPluralInst,"urdu_sentence":"دیہاتی شہر کی طرف جا رہا ہے۔","prompt":"لفظ 'دیہاتی' کی جمع استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"دیہاتی شہروں کی طرف جا رہے ہیں۔","possible_variations":["دیہاتی شہر کی طرف جا رہے ہیں۔"]},
+  {"id":35,"instruction":singularPluralInst,"urdu_sentence":"اسے ایک اہم ذمہ داری دی گئی۔","prompt":"لفظ 'ذمہ داری' کی جمع استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"اسے کئی اہم ذمہ داریاں دی گئیں۔","possible_variations":["اسے بہت سی ذمہ داریاں دی گئیں۔"]},
+  {"id":36,"instruction":singularPluralInst,"urdu_sentence":"درخت کا سایہ گھنا ہے۔","prompt":"لفظ 'درخت' اور 'سایہ' کی جمع استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"درختوں کے سائے گھنے ہیں۔","possible_variations":["درختوں کے سائے بہت گھنے ہیں۔"]},
+  {"id":37,"instruction":singularPluralInst,"urdu_sentence":"شکایت درج کر لی گئی ہے۔","prompt":"لفظ 'شکایت' کی جمع استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"شکایات درج کر لی گئی ہیں۔","possible_variations":["تمام شکایات درج کر لی گئی ہیں۔"]},
+  {"id":38,"instruction":singularPluralInst,"urdu_sentence":"یہ بچہ بہت شرارتی ہے۔","prompt":"لفظ 'یہ' اور 'بچہ' کی جمع استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"یہ بچے بہت شرارتی ہیں۔","possible_variations":["یہ سب بچے بہت شرارتی ہیں۔"]},
+  {"id":39,"instruction":singularPluralInst,"urdu_sentence":"رپورٹر نے واقعہ بیان کیا۔","prompt":"لفظ 'واقعہ' کی جمع استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"رپورٹر نے واقعات بیان کیے۔","possible_variations":["رپورٹر نے سب واقعات بیان کیے۔"]},
+  {"id":40,"instruction":singularPluralInst,"urdu_sentence":"مشکل سے نہ گھبراؤ۔","prompt":"لفظ 'مشکل' کی جمع استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"مشکلات سے نہ گھبراؤ۔","possible_variations":["تم مشکلات سے نہ گھبراؤ۔"]},
+  {"id":41,"instruction":singularPluralInst,"urdu_sentence":"اسکول کا قاعدہ بہت سخت ہے۔","prompt":"لفظ 'قاعدہ' کی جمع استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"اسکول کے قواعد بہت سخت ہیں۔","possible_variations":["اسکول کے سب قواعد بہت سخت ہیں۔"]},
+  {"id":42,"instruction":singularPluralInst,"urdu_sentence":"جنگل میں شیر دھاڑ رہا ہے۔","prompt":"لفظ 'شیر' کی جمع استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"جنگل میں شیر دھاڑ رہے ہیں۔","possible_variations":["جنگل کے اندر شیر دھاڑ رہے ہیں۔"]},
+  {"id":43,"instruction":singularPluralInst,"urdu_sentence":"خادم نے اپنا فرض ادا کیا۔","prompt":"لفظ 'خادم' اور 'فرض' کی جمع استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"خادموں نے اپنے فرائض ادا کیے۔","possible_variations":["خادموں نے اپنا فرض ادا کیا۔"]},
+  {"id":44,"instruction":singularPluralInst,"urdu_sentence":"قیدی جیل سے فرار ہو گیا۔","prompt":"لفظ 'قیدی' کی جمع استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"قیدی جیل سے فرار ہو گئے۔","possible_variations":["سب قیدی جیل سے فرار ہو گئے۔"]},
+  {"id":45,"instruction":singularPluralInst,"urdu_sentence":"یہ میوہ بہت میٹھا ہے۔","prompt":"لفظ 'میوہ' کی جمع استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"یہ میوے بہت میٹھے ہیں۔","possible_variations":["یہ میوے بیحد میٹھے ہیں۔"]},
+  {"id":46,"instruction":singularPluralInst,"urdu_sentence":"سیاح نے خوبصورت جگہ دیکھی۔","prompt":"لفظ 'سیاح' اور 'جگہ' کی جمع استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"سیاحوں نے خوبصورت مقامات دیکھے۔","possible_variations":["سیاح نے خوبصورت مقامات دیکھے۔"]},
+  {"id":47,"instruction":singularPluralInst,"urdu_sentence":"لہر ساحل سے ٹکرا رہی ہے۔","prompt":"لفظ 'لہر' کی جمع استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"لہریں ساحل سے ٹکرا رہی ہیں۔","possible_variations":["کئی لہریں ساحل سے ٹکرا رہی ہیں۔"]},
+  {"id":48,"instruction":singularPluralInst,"urdu_sentence":"اس نے نیا خواب دیکھا۔","prompt":"لفظ 'خواب' کی جمع استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"اس نے نئے خواب دیکھے۔","possible_variations":["انہوں نے نئے خواب دیکھے۔"]},
+  {"id":49,"instruction":singularPluralInst,"urdu_sentence":"پردہ ہٹا دیا گیا۔","prompt":"لفظ 'پردہ' کی جمع استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"پردے ہٹا دیے گئے۔","possible_variations":["سب پردے ہٹا دیے گئے۔"]},
+  {"id":50,"instruction":singularPluralInst,"urdu_sentence":"آسمان پر ستارہ چمک رہا ہے۔","prompt":"لفظ 'ستارہ' کی جمع استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"آسمان پر ستارے چمک رہے ہیں۔","possible_variations":["آسمان پر کئی ستارے چمک رہے ہیں۔"]}
+];
+
+// Masculine to Feminine set (from MasculineFeminine.json)
+var masculineFeminineInst = "Transform the sentence by changing the gender of the subject (Masculine to Feminine or vice versa) and adjusting the rest of the sentence accordingly.";
+var masculineFeminineSet = [
+  {"id":1,"instruction":masculineFeminineInst,"urdu_sentence":"میرا بڑا بھائی ڈاکٹر ہے۔","prompt":"لفظ 'بھائی' کی مؤنث استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"میری بڑی بہن ڈاکٹر ہے۔"},
+  {"id":2,"instruction":masculineFeminineInst,"urdu_sentence":"نوکرانی گھر کی صفائی کر رہی ہے۔","prompt":"لفظ 'نوکرانی' کی مذکر استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"نوکر گھر کی صفائی کر رہا ہے۔"},
+  {"id":3,"instruction":masculineFeminineInst,"urdu_sentence":"شیر جنگل میں دھاڑ رہا تھا۔","prompt":"لفظ 'شیر' کی مؤنث استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"شیرنی جنگل میں دھاڑ رہی تھی۔"},
+  {"id":4,"instruction":masculineFeminineInst,"urdu_sentence":"ایک بوڑھا آدمی سڑک پار کر رہا ہے۔","prompt":"لفظ 'آدمی' کی مؤنث استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"ایک بوڑھی عورت سڑک پار کر رہی ہے۔"},
+  {"id":5,"instruction":masculineFeminineInst,"urdu_sentence":"استاد صاحب ہمیں اردو پڑھاتے ہیں۔","prompt":"لفظ 'استاد' کی مؤنث استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"استانی صاحبہ ہمیں اردو پڑھاتی ہیں۔"},
+  {"id":6,"instruction":masculineFeminineInst,"urdu_sentence":"شہزادہ گھوڑے پر سوار ہے۔","prompt":"لفظ 'شہزادہ' اور 'گھوڑے' کی مؤنث استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"شہزادی گھوڑی پر سوار ہے۔"},
+  {"id":7,"instruction":masculineFeminineInst,"urdu_sentence":"مرغی دانہ چگ رہی ہے۔","prompt":"لفظ 'مرغی' کی مذکر استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"مرغا دانہ چگ رہا ہے۔"},
+  {"id":8,"instruction":masculineFeminineInst,"urdu_sentence":"میرا بھانجا بہت شرارتی ہے۔","prompt":"لفظ 'بھانجا' کی مؤنث استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"میری بھانجی بہت شرارتی ہے۔"},
+  {"id":9,"instruction":masculineFeminineInst,"urdu_sentence":"دھوبی کپڑے دھو رہا ہے۔","prompt":"لفظ 'دھوبی' کی مؤنث استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"دھوبن کپڑے دھو رہی ہے۔"},
+  {"id":10,"instruction":masculineFeminineInst,"urdu_sentence":"شاعر نے بہت خوبصورت نظم سنائی۔","prompt":"لفظ 'شاعر' کی مؤنث استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"شاعرہ نے بہت خوبصورت نظم سنائی۔"},
+  {"id":11,"instruction":masculineFeminineInst,"urdu_sentence":"مالی باغ میں پودے لگا رہا تھا۔","prompt":"لفظ 'مالی' کی مؤنث استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"مالن باغ میں پودے لگا رہی تھی۔"},
+  {"id":12,"instruction":masculineFeminineInst,"urdu_sentence":"میرا خالو دبئی سے آیا ہے۔","prompt":"لفظ 'خالو' کی مؤنث استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"میری خالہ دبئی سے آئی ہیں۔"},
+  {"id":13,"instruction":masculineFeminineInst,"urdu_sentence":"بیل کھیت میں چر رہا ہے۔","prompt":"لفظ 'بیل' کی مؤنث استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"گائے کھیت میں چر رہی ہے۔"},
+  {"id":14,"instruction":masculineFeminineInst,"urdu_sentence":"لڑکا اپنا کام وقت پر کرتا ہے۔","prompt":"لفظ 'لڑکا' کی مؤنث استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"لڑکی اپنا کام وقت پر کرتی ہے۔"},
+  {"id":15,"instruction":masculineFeminineInst,"urdu_sentence":"بچہ ماں کی گود میں سو رہا ہے۔","prompt":"لفظ 'بچہ' کی مؤنث استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"بچی ماں کی گود میں سو رہی ہے۔"},
+  {"id":16,"instruction":masculineFeminineInst,"urdu_sentence":"سنار زیورات بنا رہا ہے۔","prompt":"لفظ 'سنار' کی مؤنث استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"سنارن زیورات بنا رہی ہے۔"},
+  {"id":17,"instruction":masculineFeminineInst,"urdu_sentence":"وہ ایک نیک آدمی ہے۔","prompt":"لفظ 'آدمی' کی مؤنث استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"وہ ایک نیک عورت ہے۔"},
+  {"id":18,"instruction":masculineFeminineInst,"urdu_sentence":"دادی جان نے کہانی سنائی۔","prompt":"لفظ 'دادی جان' کی مذکر استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"دادا جان نے کہانی سنائی۔"},
+  {"id":19,"instruction":masculineFeminineInst,"urdu_sentence":"ناگن بل سے باہر نکل آئی۔","prompt":"لفظ 'ناگن' کی مذکر استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"ناگ بل سے باہر نکل آیا۔"},
+  {"id":20,"instruction":masculineFeminineInst,"urdu_sentence":"میرا داماد بہت لائق ہے۔","prompt":"لفظ 'داماد' کی مؤنث استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"میری بہو بہت لائق ہے۔"},
+  {"id":21,"instruction":masculineFeminineInst,"urdu_sentence":"ہرنی خوف سے بھاگ رہی ہے۔","prompt":"لفظ 'ہرنی' کی مذکر استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"ہرن خوف سے بھاگ رہا ہے۔"},
+  {"id":22,"instruction":masculineFeminineInst,"urdu_sentence":"ادیب نے ایک نیا مضمون لکھا۔","prompt":"لفظ 'ادیب' کی مؤنث استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"ادیبہ نے ایک نیا مضمون لکھا۔"},
+  {"id":23,"instruction":masculineFeminineInst,"urdu_sentence":"وہ میرا سوتیلا بھائی ہے۔","prompt":"لفظ 'بھائی' کی مؤنث استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"وہ میری سوتیلی بہن ہے۔"},
+  {"id":24,"instruction":masculineFeminineInst,"urdu_sentence":"میرا تایا جان بہت شفیق ہیں۔","prompt":"لفظ 'تایا جان' کی مؤنث استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"میری تائی جان بہت شفیق ہیں۔"},
+  {"id":25,"instruction":masculineFeminineInst,"urdu_sentence":"گڈریا بھیڑیں چرا رہا تھا۔","prompt":"لفظ 'گڈریا' کی مؤنث استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"گڈرن بھیڑیں چرا رہی تھی۔"},
+  {"id":26,"instruction":masculineFeminineInst,"urdu_sentence":"ہاتھی چنگھاڑ رہا ہے۔","prompt":"لفظ 'ہاتھی' کی مؤنث استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"ہتھنی چنگھاڑ رہی ہے۔"},
+  {"id":27,"instruction":masculineFeminineInst,"urdu_sentence":"راجہ اپنے محل میں بیٹھا ہے۔","prompt":"لفظ 'راجہ' کی مؤنث استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"رانی اپنے محل میں بیٹھی ہے۔"},
+  {"id":28,"instruction":masculineFeminineInst,"urdu_sentence":"مستری دیوار تعمیر کر رہا ہے۔","prompt":"لفظ 'مستری' کی مؤنث استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"مسترنی دیوار تعمیر کر رہی ہے۔"},
+  {"id":29,"instruction":masculineFeminineInst,"urdu_sentence":"میرا پوتا بہت ذہین ہے۔","prompt":"لفظ 'پوتا' کی مؤنث استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"میری پوتی بہت ذہین ہے۔"},
+  {"id":30,"instruction":masculineFeminineInst,"urdu_sentence":"بہیرا سن نہیں سکتا۔","prompt":"لفظ 'بہیرا' کی مؤنث استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"بہیری سن نہیں سکتی۔"},
+  {"id":31,"instruction":masculineFeminineInst,"urdu_sentence":"تیلی کام میں مصروف ہے۔","prompt":"لفظ 'تیلی' کی مؤنث استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"تیلن کام میں مصروف ہے۔"},
+  {"id":32,"instruction":masculineFeminineInst,"urdu_sentence":"پڑوسی نے ہماری مدد کی۔","prompt":"لفظ 'پڑوسی' کی مؤنث استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"پڑوسن نے ہماری مدد کی۔"},
+  {"id":33,"instruction":masculineFeminineInst,"urdu_sentence":"بندر درخت پر اچھل رہا ہے۔","prompt":"لفظ 'بندر' کی مؤنث استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"بندریا درخت پر اچھل رہی ہے۔"},
+  {"id":34,"instruction":masculineFeminineInst,"urdu_sentence":"وہ میرا بھتیجا ہے۔","prompt":"لفظ 'بھتیجا' کی مؤنث استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"وہ میری بھتیجی ہے۔"},
+  {"id":35,"instruction":masculineFeminineInst,"urdu_sentence":"میرا ماموں کل آئے گا۔","prompt":"لفظ 'ماموں' کی مؤنث استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"میری ممانی کل آئیں گی۔"},
+  {"id":36,"instruction":masculineFeminineInst,"urdu_sentence":"فقیر بھیک مانگ رہا ہے۔","prompt":"لفظ 'فقیر' کی مؤنث استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"فقیرنی بھیک مانگ رہی ہے۔"},
+  {"id":37,"instruction":masculineFeminineInst,"urdu_sentence":"مور ناچ رہا ہے۔","prompt":"لفظ 'مور' کی مؤنث استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"مورنی ناچ رہی ہے۔"},
+  {"id":38,"instruction":masculineFeminineInst,"urdu_sentence":"گھوڑا تیز دوڑتا ہے۔","prompt":"لفظ 'گھوڑا' کی مؤنث استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"گھوڑی تیز دوڑتی ہے۔"},
+  {"id":39,"instruction":masculineFeminineInst,"urdu_sentence":"وہ ایک اچھا ہم سفر ہے۔","prompt":"جملے کے فاعل کی جنس تبدیل کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"وہ ایک اچھی ہم سفر ہے۔"},
+  {"id":40,"instruction":masculineFeminineInst,"urdu_sentence":"گلوکار نے شاندار گیت گایا۔","prompt":"لفظ 'گلوکار' کی مؤنث استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"گلوکارہ نے شاندار گیت گایا۔"},
+  {"id":41,"instruction":masculineFeminineInst,"urdu_sentence":"استانی جی سبق پڑھا رہی ہیں۔","prompt":"لفظ 'استانی' کی مذکر استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"استاد جی سبق پڑھا رہے ہیں۔"},
+  {"id":42,"instruction":masculineFeminineInst,"urdu_sentence":"باغبان پودوں کی دیکھ بھال کرتا ہے۔","prompt":"لفظ 'باغبان' کی مؤنث استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"باغبانن پودوں کی دیکھ بھال کرتی ہے۔"},
+  {"id":43,"instruction":masculineFeminineInst,"urdu_sentence":"وہ میرا بیٹا ہے۔","prompt":"لفظ 'بیٹا' کی مؤنث استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"وہ میری بیٹی ہے۔"},
+  {"id":44,"instruction":masculineFeminineInst,"urdu_sentence":"بکری گھاس کھا رہی ہے۔","prompt":"لفظ 'بکری' کی مذکر استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"بکرا گھاس کھا رہا ہے۔"},
+  {"id":45,"instruction":masculineFeminineInst,"urdu_sentence":"میرا سسر بہت اچھے انسان ہیں۔","prompt":"لفظ 'سسر' کی مؤنث استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"میری ساس بہت اچھی خاتون ہیں۔"},
+  {"id":46,"instruction":masculineFeminineInst,"urdu_sentence":"اونٹ ریگستان میں چل رہا ہے۔","prompt":"لفظ 'اونٹ' کی مؤنث استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"اونٹنی ریگستان میں چل رہی ہے۔"},
+  {"id":47,"instruction":masculineFeminineInst,"urdu_sentence":"اس کا دیور شہر گیا ہے۔","prompt":"لفظ 'دیور' کی مؤنث استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"اس کی دیورانی شہر گئی ہے۔","possible_variations":["اس کی نند شہر گئی ہے۔"]},
+  {"id":48,"instruction":masculineFeminineInst,"urdu_sentence":"مریض درد سے کراہ رہا ہے۔","prompt":"لفظ 'مریض' کی مؤنث استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"مریضہ درد سے کراہ رہی ہے۔"},
+  {"id":49,"instruction":masculineFeminineInst,"urdu_sentence":"میرا نواسا اسکول جاتا ہے۔","prompt":"لفظ 'نواسا' کی مؤنث استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"میری نواسی اسکول جاتی ہے۔"},
+  {"id":50,"instruction":masculineFeminineInst,"urdu_sentence":"لڑکا فٹ بال کھیل رہا ہے۔","prompt":"لفظ 'لڑکا' کی مؤنث استعمال کرتے ہوئے جملہ دوبارہ لکھیں۔","answer":"لڑکی فٹ بال کھیل رہی ہے۔"}
+];
+
+var practiceSet, appMode, storageKey;
+var db = {
+  mastered: [], weak: [], sessionOrder: null, currentIndex: null,
+  teacherWrong: {}, teacherIWasRightLog: []
+};
+
+function goToChooseExercise() {
+  if (document.getElementById("instruction")) {
+    document.getElementById("mainWrap").style.display = "none";
+    document.getElementById("chooseMode").style.display = "block";
+  } else {
+    location.reload();
+  }
+}
+
+function startMode(mode) {
+  appMode = mode;
+  storageKey = mode === "activepassive" ? "urdu_activepassive" : (mode === "directindirect" ? "urdu_directindirect" : (mode === "antonyms" ? "urdu_antonyms" : (mode === "synonyms" ? "urdu_synonyms" : (mode === "nountoadjective" ? "urdu_nountoadjective" : (mode === "singularplural" ? "urdu_singularplural" : "urdu_masculinefeminine")))));
+  practiceSet = mode === "activepassive" ? activePassiveSet : (mode === "directindirect" ? directIndirectSet : (mode === "antonyms" ? antonymsSet : (mode === "synonyms" ? synonymsSet : (mode === "nountoadjective" ? nounToAdjectiveSet : (mode === "singularplural" ? singularPluralSet : masculineFeminineSet)))));
+  db = JSON.parse(localStorage.getItem(storageKey)) || {
+    mastered: [], weak: [], sessionOrder: null, currentIndex: null,
+    teacherWrong: {}, teacherIWasRightLog: []
+  };
+  initSession();
+  document.getElementById("chooseMode").style.display = "none";
+  document.getElementById("mainWrap").style.display = "block";
+  var lab = document.getElementById("answerLabel");
+  lab.textContent = mode === "activepassive" ? "Your answer (Passive voice)" : (mode === "directindirect" ? "Your answer (Indirect speech)" : (mode === "antonyms" ? "Your answer (Rewritten with antonym)" : (mode === "synonyms" ? "Your answer (Rewritten with synonym)" : (mode === "nountoadjective" ? "Your answer (Transformed)" : (mode === "singularplural" ? "Your answer (Singular/Plural)" : "Your answer (Masculine/Feminine)")))));
+  render();
+}
+if (!Array.isArray(db.mastered)) db.mastered = [];
+if (!Array.isArray(db.weak)) db.weak = [];
+if (typeof db.teacherWrong !== "object") db.teacherWrong = {};
+if (!Array.isArray(db.teacherIWasRightLog)) db.teacherIWasRightLog = [];
+
+var totalItems, session, currentIndex;
+
+function shuffleArray(arr) {
+  for (var i = arr.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+  }
+  return arr;
+}
+
+function buildSession() {
+  if (db.sessionOrder && db.sessionOrder.length > 0)
+    return db.sessionOrder.map(function(id) { return practiceSet.find(function(p) { return p.id === id; }); }).filter(Boolean);
+  if (db.weak && db.weak.length > 0) {
+    var weakList = practiceSet.filter(function(p) { return db.weak.indexOf(p.id) !== -1; });
+    if (weakList.length > 0) {
+      shuffleArray(weakList);
+      db.sessionOrder = weakList.map(function(p) { return p.id; });
+      return weakList;
+    }
+  }
+  var ids = practiceSet.map(function(p) { return p.id; });
+  shuffleArray(ids);
+  db.sessionOrder = ids;
+  return ids.map(function(id) { return practiceSet.find(function(p) { return p.id === id; }); });
+}
+
+function initSession() {
+  totalItems = practiceSet.length;
+  session = buildSession();
+  if (session.length === 0) { session = practiceSet.slice(); db.sessionOrder = practiceSet.map(function(p) { return p.id; }); }
+  currentIndex = (db.currentIndex != null && db.currentIndex >= 0 && db.currentIndex < session.length) ? db.currentIndex : 0;
+  save();
+}
+
+function save() {
+  if (!storageKey) return;
+  db.currentIndex = currentIndex;
+  db.sessionOrder = session.map(function(p) { return p.id; });
+  localStorage.setItem(storageKey, JSON.stringify(db));
+}
+
+function normalize(str) {
+  if (!str) return "";
+  return String(str).replace(/\s+/g, " ").replace(/[۔؟?!.,;:\s]/g, "").trim();
+}
+
+function updateStats() {
+  var done = (db.mastered || []).length;
+  var weak = (db.weak || []).length;
+  document.getElementById("statDone").textContent = done + "/" + totalItems;
+  document.getElementById("statWeak").textContent = weak;
+  document.getElementById("statProg").textContent = (currentIndex + 1) + "/" + session.length;
+}
+
+function renderTeacherPanel() {
+  var w = db.teacherWrong || {};
+  var log = db.teacherIWasRightLog || [];
+  var keys = Object.keys(w).filter(function(k) { return w[k] > 0; }).sort(function(a, b) { return w[b] - w[a]; });
+  var html = "<details class='teacher-details' open><summary><b>Items wrong (id and count)</b> (" + keys.length + ")</summary>";
+  if (keys.length === 0) html += "<p style='color:var(--muted);'>None yet.</p>";
+  else {
+    html += "<table class='teacher-table'><thead><tr><th>ID</th><th>Times wrong</th></tr></thead><tbody>";
+    keys.forEach(function(k) { html += "<tr><td>" + k + "</td><td>" + w[k] + "</td></tr>"; });
+    html += "</tbody></table>";
+  }
+  html += "</details>";
+  html += "<details class='teacher-details' open><summary><b>I was right</b> (" + log.length + ")</summary>";
+  if (log.length === 0) html += "<p style='color:var(--muted);'>None yet.</p>";
+  else {
+    html += "<table class='teacher-table'><thead><tr><th>ID</th><th>Active (Urdu)</th><th>Reference answer</th><th>Student typed</th></tr></thead><tbody>";
+    log.forEach(function(entry) {
+      var item = practiceSet.find(function(p) { return p.id === entry.id; });
+      var active = item ? item.urdu_sentence.substring(0, 50) + "…" : "";
+      html += "<tr><td>" + entry.id + "</td><td class='urdu-cell'>" + (item ? item.urdu_sentence : "") + "</td><td class='urdu-cell'>" + (entry.ref || "") + "</td><td class='urdu-cell'>" + (entry.student || "") + "</td></tr>";
+    });
+    html += "</tbody></table>";
+  }
+  html += "</details>";
+  document.getElementById("teacherContent").innerHTML = html;
+}
+
+function teacherPanelToggle() {
+  var body = document.getElementById("teacherBody");
+  var chev = document.getElementById("teacherChevron");
+  body.classList.toggle("open");
+  chev.textContent = body.classList.contains("open") ? "▲" : "▼";
+  if (body.classList.contains("open")) renderTeacherPanel();
+}
+
+function getTeacherPassword() {
+  var raw = [85, 114, 100, 117, 49, 50, 51];
+  return raw.map(function(c) { return String.fromCharCode(c); }).join("");
+}
+
+function clearTeacherData() {
+  if (prompt("Enter password to clear teacher data:") !== getTeacherPassword()) { alert("Incorrect."); return; }
+  db.teacherWrong = {};
+  db.teacherIWasRightLog = [];
+  save();
+  renderTeacherPanel();
+  alert("Teacher data cleared.");
+}
+
+function resetWeakAndMastered() {
+  if (prompt("Enter password to reset weak & mastered:") !== getTeacherPassword()) { alert("Incorrect."); return; }
+  db.mastered = [];
+  db.weak = [];
+  db.sessionOrder = null;
+  db.currentIndex = null;
+  save();
+  alert("Cleared. Reload to start fresh.");
+  location.reload();
+}
+
+document.getElementById("teacherHeader").onclick = teacherPanelToggle;
+document.getElementById("teacherClearBtn").onclick = clearTeacherData;
+document.getElementById("teacherResetWeakBtn").onclick = resetWeakAndMastered;
+
+function recordWrong(id) {
+  db.teacherWrong[id] = (db.teacherWrong[id] || 0) + 1;
+}
+
+function render() {
+  if (currentIndex >= session.length) {
+    finishSession();
+    return;
+  }
+  var item = session[currentIndex];
+  document.getElementById("instruction").textContent = item.instruction;
+  document.getElementById("activeSentence").textContent = item.urdu_sentence;
+  document.getElementById("promptBox").innerHTML = "<strong>Prompt:</strong> " + item.prompt;
+  var inp = document.getElementById("answerInput");
+  inp.value = "";
+  inp.disabled = false;
+  inp.classList.remove("wrong");
+  document.getElementById("checkBtn").disabled = false;
+  document.getElementById("nextBtn").style.display = "none";
+  document.getElementById("overrideBtn").style.display = "none";
+  document.getElementById("referenceBox").classList.remove("show");
+  document.getElementById("referenceText").textContent = "";
+  document.getElementById("feedback").style.display = "none";
+  updateStats();
+  setTimeout(function() { inp.focus(); }, 50);
+}
+
+function checkAnswer() {
+  var inp = document.getElementById("answerInput");
+  var item = session[currentIndex];
+  if (!inp || !item || inp.disabled) return;
+  var raw = inp.value.trim();
+  var userNorm = normalize(raw);
+  var accepted = [item.answer].concat(item.possible_variations || []);
+  var ok = accepted.some(function(a) { return normalize(a) === userNorm; });
+
+  if (raw === "") {
+    document.getElementById("feedback").style.display = "block";
+    document.getElementById("feedback").textContent = "Please write your answer.";
+    document.getElementById("feedback").style.background = "#fef9c3";
+    document.getElementById("feedback").style.color = "#854d0e";
+    return;
+  }
+
+  inp.disabled = true;
+  document.getElementById("checkBtn").disabled = true;
+  document.getElementById("referenceBox").classList.add("show");
+  document.getElementById("referenceText").textContent = item.answer;
+
+  if (ok) {
+    if (db.mastered.indexOf(item.id) === -1) db.mastered.push(item.id);
+    db.weak = db.weak.filter(function(id) { return id !== item.id; });
+    document.getElementById("feedback").style.display = "block";
+    document.getElementById("feedback").textContent = "Well done!";
+    document.getElementById("feedback").style.background = "#dcfce7";
+    document.getElementById("feedback").style.color = "#166534";
+  } else {
+    if (db.weak.indexOf(item.id) === -1) db.weak.push(item.id);
+    recordWrong(item.id);
+    inp.classList.add("wrong");
+    document.getElementById("feedback").style.display = "block";
+    document.getElementById("feedback").textContent = "Compare with the model answer above. Click \"I was right\" if your answer is acceptable, or Next to continue.";
+    document.getElementById("feedback").style.background = "#fef9c3";
+    document.getElementById("feedback").style.color = "#854d0e";
+    document.getElementById("overrideBtn").style.display = "inline-block";
+  }
+  document.getElementById("nextBtn").style.display = "block";
+  save();
+  updateStats();
+}
+
+function onOverride() {
+  var item = session[currentIndex];
+  var inp = document.getElementById("answerInput");
+  db.teacherIWasRightLog.push({
+    id: item.id,
+    ref: item.answer,
+    student: inp ? inp.value.trim() : ""
+  });
+  if (db.mastered.indexOf(item.id) === -1) db.mastered.push(item.id);
+  db.weak = db.weak.filter(function(id) { return id !== item.id; });
+  document.getElementById("overrideBtn").style.display = "none";
+  document.getElementById("feedback").textContent = "Understood. Moving forward!";
+  save();
+  if (document.getElementById("teacherBody").classList.contains("open")) renderTeacherPanel();
+}
+
+function nextItem() {
+  var item = session[currentIndex];
+  currentIndex++;
+  save();
+  if (currentIndex < session.length) render();
+  else finishSession();
+}
+
+function finishSession() {
+  db.sessionOrder = null;
+  db.currentIndex = null;
+  save();
+  var weakCount = (db.weak || []).length;
+  var doneCount = (db.mastered || []).length;
+  var subTitle = appMode === "activepassive" ? "Active to Passive" : (appMode === "directindirect" ? "Direct to Indirect" : (appMode === "antonyms" ? "Antonyms" : (appMode === "synonyms" ? "Synonyms" : (appMode === "nountoadjective" ? "Noun to Adjective" : (appMode === "singularplural" ? "Singular to Plural" : "Masculine to Feminine")))));
+  document.getElementById("mainCard").innerHTML =
+    "<div style='text-align:center; padding: 40px 20px;'>" +
+    "<h2 style='color:var(--primary-dark); font-size: 2.2rem; margin-bottom:15px;'>Well done!</h2>" +
+    "<p style='margin-bottom: 25px; color:var(--muted);'>" + subTitle + " – Sentence Transformation</p>" +
+    "<div class='stats-bar' style='margin-bottom: 30px;'>" +
+    "<div class='stat-item'>Done<br><b>" + doneCount + "/" + totalItems + "</b></div>" +
+    "<div class='stat-item'>Weak left<br><b>" + weakCount + " items</b></div>" +
+    "</div>" +
+    "<div style='display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; align-items: center;'>" +
+    "<button onclick='location.reload()' class='btn-next' style='width:260px;'>" + (weakCount > 0 ? "Review weak items" : "Restart") + "</button>" +
+    "<span onclick='location.reload()' style='cursor: pointer; font-size: 1.05rem; font-weight: 800; color: var(--primary);'>← Choose exercise</span>" +
+    "</div></div>";
+}
+
+function resetAll() {
+  if (!storageKey) return;
+  if (confirm("Reset all progress for this exercise?")) {
+    localStorage.removeItem(storageKey);
+    location.reload();
+  }
+}
+
+document.getElementById("checkBtn").onclick = checkAnswer;
+document.getElementById("nextBtn").onclick = nextItem;
+document.getElementById("overrideBtn").onclick = onOverride;
+document.getElementById("answerInput").onkeydown = function(e) {
+  if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); checkAnswer(); }
+};
+
+document.getElementById("chooseMode").style.display = "block";
+document.getElementById("mainWrap").style.display = "none";
+
+[].forEach.call(document.querySelectorAll(".mode-btn"), function(btn) {
+  btn.addEventListener("keydown", function(e) {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      btn.click();
+    }
+  });
+});
+</script>
+
+<footer style="margin-top: 50px; padding: 40px 20px; border-top: 1px solid var(--border); background: var(--card); font-family: 'Plus Jakarta Sans', sans-serif;">
+    <div style="max-width: 800px; margin: 0 auto; text-align: center;">
+        <div style="display: flex; justify-content: center; gap: 50px; margin-bottom: 25px; flex-wrap: wrap;">
+            <a href="http://www.youtube.com/@AdeelAbbasKapasi" target="_blank" style="text-decoration: none; color: var(--primary); font-size: 1.3rem; font-weight: 800; display: flex; align-items: center; gap: 10px;">
+               <span style="font-size: 1.6rem;">▶</span> Adeel Kapasi
+            </a>
+            <a href="http://www.youtube.com/@excellencetuitioncentre1786" target="_blank" style="text-decoration: none; color: var(--primary); font-size: 1.3rem; font-weight: 800; display: flex; align-items: center; gap: 10px;">
+               <span style="font-size: 1.6rem;">▶</span> Excellence
+            </a>
+        </div>
+        <div style="display: flex; justify-content: center; gap: 60px; flex-wrap: wrap;">
+            <a href="https://www.google.com/maps/place/Excellence+Tuition+Centre/data=!4m2!3m1!1s0x0:0xc3ddf42ccc53b553?sa=X&ved=1t:2428&ictx=111" target="_blank" style="text-decoration: none; color: var(--muted); font-size: 1.1rem; font-weight: 600; display: flex; align-items: center; gap: 8px;">
+               <span style="font-size: 1.4rem;">📍</span> Campus 1
+            </a>
+            <a href="https://www.google.com/maps/place/Excellence+O%2FA+Levels+Tuition/@24" target="_blank" style="text-decoration: none; color: var(--muted); font-size: 1.1rem; font-weight: 600; display: flex; align-items: center; gap: 8px;">
+               <span style="font-size: 1.4rem;">📍</span> Campus 2
+            </a>
+        </div>
+    </div>
+</footer>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function() {
+    navigator.serviceWorker.register("sw.js").then(function(reg) {
+      if (reg.installing) console.log("SW installing");
+      else if (reg.waiting) console.log("SW waiting");
+      else if (reg.active) console.log("SW active");
+    }).catch(function(err) { console.log("SW registration failed:", err); });
+  });
+}
+</script>
+</body>
+</html>
